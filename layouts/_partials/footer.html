@@ -1,20 +1,18 @@
 <footer class="site-foot">
-<div>
-<div class="wordmark">{{ site.Title }}</div>
+{{- /* Three short lines: who the site belongs to, this build's version, then params.footerNote
+       (a line about the site, such as "No trackers, no cookies") and the page's weight. */}}
 <div class="mono foot-meta">
-<span>© {{ now.Year }}</span>
+<span>© {{ now.Year }} {{ site.Params.author | default site.Title }}</span>
 {{- with getenv "HUGO_GIT_SHA" }}{{ $short := substr . 0 7 }}
 <span>{{ T "version" }} <span class="sha">{{ $short }}</span></span>
 {{- else }}
 <span>{{ T "version" }} {{ T "versionDev" }}</span>
 {{- end }}
-{{- /* params.footerNote: a short line about the site, such as "No trackers, no cookies". The page's weight follows it. */}}
 {{- with site.Params.footerNote }}
 <span>{{ . }}<span data-weight-line hidden>, <span data-weight title="{{ T "weightTitle" }}"></span></span></span>
 {{- else }}
 <span data-weight-line hidden><span data-weight title="{{ T "weightTitle" }}"></span></span>
 {{- end }}
-</div>
 </div>
 <div class="mono foot-links">
 {{- with site.Params.email }}<a href="mailto:{{ . }}">{{ T "email" }} ↗</a>{{ end }}
