@@ -153,6 +153,21 @@ Instrument Serif, Rubric Serif (a trimmed Source Serif 4) and Rubric Mono (a
 trimmed IBM Plex Mono), all under the SIL Open Font License 1.1. See
 `static/fonts/LICENSE.md` and the full licence in `static/fonts/OFL.txt`.
 
+## Versions
+
+Releases are tagged `v0.2.0` and so on (see the repository's Releases page):
+the last number goes up for fixes, the middle one for new features or visible
+changes. To use a particular version as a submodule:
+
+```sh
+git -C themes/rubric fetch --tags
+git -C themes/rubric checkout v0.2.0
+git commit -am "Use Rubric v0.2.0"
+```
+
+Releases are made with the Release workflow (Actions → Release → Run
+workflow), which tags the latest commit on `main` and writes the release notes.
+
 ## Try the example site
 
 ```sh
