@@ -39,7 +39,7 @@ capitalizeListTitles = false   # keep tags as written (otherwise "go" shows as "
 
 [params]
   description = "One line about the site."   # home page, meta description, home social card
-  author = "Your Name"                       # About page heading
+  author = "Your Name"                       # footer "©" line, About page heading
   email = ""                                 # adds an Email link to the footer
   footerNote = "No trackers, no cookies"     # optional line in the footer
 ```

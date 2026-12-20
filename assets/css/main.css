@@ -105,8 +105,9 @@ button { font: inherit; color: inherit; }
   margin-top: 160px; border-top: 1px solid var(--ink); padding: 40px 0 48px;
   display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap;
 }
-.wordmark { font: 400 clamp(56px, 10vw, 120px)/0.9 var(--disp); letter-spacing: -0.03em; }
-.foot-meta { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--g3); }
+/* Both columns are rows of the same height and spacing, so their lines sit level. */
+.foot-meta { display: flex; flex-direction: column; gap: 12px; color: var(--g3); }
+.foot-meta > span, .foot-links > * { line-height: 16px; }
 .foot-meta a { color: var(--g2); }
 .foot-meta .sha, .stats .v { text-transform: none; }
 .foot-links { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; color: var(--g2); }
