@@ -1,0 +1,157 @@
+# Every label Rubric shows. To translate the theme, copy this file to i18n/<language>.toml
+# in your site (or in the theme) and change the values on the right. Keys with "one" and
+# "other" are counts; {{ .Count }} is the number. Section names (Posts, Projects, Books) come
+# from each section's own title, so change those in content/<section>/_index.md.
+
+# Dates, in Go's layout: 2 is the day, Jan the month, 2006 the year. Month names follow the language.
+dateFormat = "2 Jan 2006"
+monthFormat = "Jan 2006"
+
+# Page furniture
+skipToContent = "Skip to content"
+home = "home"
+mainNav = "Main"
+search = "Search"
+switchToDark = "Switch to dark theme"
+switchToLight = "Switch to light theme"
+darkTheme = "Dark theme"
+lightTheme = "Light theme"
+version = "Version"
+versionDev = "dev"
+weightTitle = "What this page downloaded, measured in your browser"
+email = "Email"
+rss = "RSS"
+colophon = "Colophon"
+tags = "Tags"
+copy = "Copy"
+copied = "Copied"
+pressToCopy = "Press ⌘C"
+play = "Play"
+pause = "Pause"
+
+# Home page
+more = "More →"
+index = "Index"
+allPosts = "All posts →"
+colTitle = "Title"
+colTags = "Tags"
+colDate = "Date"
+onTheShelf = "On the shelf"
+allBooks = "All books →"
+
+# Posts, projects and books
+contents = "Contents"
+contentsOpen = "Contents ▾"
+filedUnder = "Filed under"
+morePosts = "More posts"
+previous = "← Previous"
+next = "Next →"
+byAuthor = "by {{ . }}"
+filterByTag = "Filter by tag"
+all = "all"
+nothingWithTag = "Nothing with that tag."
+nothingYet = "Nothing here yet."
+source = "Source ↗"
+writeup = "Write-up"
+status = "Status"
+stack = "Stack"
+since = "Since"
+readingNow = "Reading now"
+finished = "Finished {{ . }}"
+readingNowLower = "reading now"
+finishedLower = "finished {{ . }}"
+shelfHint = "Hover a spine to pull it out. The ones with notes open them."
+readIn = "Read in {{ . }}"
+notes = "Notes →"
+
+# Tags
+allTags = "All tags"
+allTagsMore = "All tags →"
+tag = "Tag"
+taggedIntro = "Everything on this site tagged {{ . }}"
+onThisPage = "On this page"
+oftenWith = "Often with"
+showMore = "Show {{ . }} more"
+tagsIntro = "Every tag on the site, with how often it’s used."
+noTags = "No tags yet."
+tagged = "Tagged {{ . }}"
+
+# Search
+searchSite = "Search the site"
+searchPlaceholder = "Search posts, projects, books"
+closeSearch = "Close search"
+results = "Results"
+searchKeys = "↑↓ move · ↵ open · esc close"
+searchPages = "Pages"
+searchDo = "Do"
+searchCopyFeed = "Copy RSS feed link"
+searchCopiedFeed = "Copied the feed link"
+searchUnavailable = "Search isn’t available on this copy of the site"
+searchResultOne = "{n} result"
+searchResultOther = "{n} results"
+
+# About
+inShort = "In short"
+now = "Now"
+nowWriting = "Writing"
+nowBuilding = "Building"
+nowReading = "Reading"
+sinceYear = "since {{ . }}"
+active = "active"
+writesAbout = "Writes about"
+elsewhere = "Elsewhere"
+subscribe = "Subscribe to new posts"
+howMade = "How this site is made →"
+
+# Colophon
+theMarks = "The marks"
+marksText = "Every page here has a mark of its own: open rings for posts, a grid of dots for a project. Nobody draws them. Each one is worked out from the page’s address when the site is built, so the same address always gives the same mark, and a post keeps its mark even if its title changes. The logo is the one exception: it stays the same on every page."
+marksStep1 = "Take the page’s address:"
+marksStep2 = "Hash it with SHA-256:"
+marksStep3 = "Bytes of the hash set where each of four rings starts and how far it runs."
+marksStep4 = "One more byte picks the ring drawn in vermilion."
+type = "Type"
+typeDisplay = "Headings, numbers"
+typeBodySample = "Reading text, set to be read."
+typeBody = "Posts and pages"
+typeMono = "Labels, dates, code"
+colour = "Colour"
+colourPaper = "Paper"
+colourPaperUse = "ground"
+colourInk = "Ink"
+colourInkUse = "text, rules"
+colourAccent = "Vermilion"
+colourAccentUse = "one mark, one rule"
+colourPencil = "Pencil"
+colourPencilUse = "secondary text"
+builtWith = "Built with"
+colophonNotes = "Notes"
+pageWeighs = "This page weighs {{ . }}, fonts included, as measured by your browser."
+thisBuild = "This build"
+built = "Built"
+thisPage = "This page"
+
+# 404
+notFoundTitle = "Not here."
+notFoundText = "This page doesn’t exist, or it moved."
+notFoundHome = "Start from the home page"
+
+# Counts. These are tables, so they come last: a plain key after one would land inside it.
+[minRead]
+one = "{{ .Count }} min read"
+other = "{{ .Count }} min read"
+[minShort]
+one = "{{ .Count }} min"
+other = "{{ .Count }} min"
+[postCount]
+one = "{{ .Count }} post"
+other = "{{ .Count }} posts"
+[projectCount]
+one = "{{ .Count }} project"
+other = "{{ .Count }} projects"
+[bookCount]
+one = "{{ .Count }} book"
+other = "{{ .Count }} books"
+[ratingOf5]
+one = "{{ .Count }} of 5"
+other = "{{ .Count }} of 5"

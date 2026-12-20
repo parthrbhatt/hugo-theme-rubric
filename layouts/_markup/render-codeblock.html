@@ -1,0 +1,10 @@
+{{- /* Code: a dark block with its file name (```hcl {filename="main.tf" hl_lines="5-7"})
+     and a Copy button. Highlighted lines get a vermilion rule. */ -}}
+{{- /* CSS classes, not inline colours: the stylesheet colours code for light and dark. */}}
+{{- $r := transform.HighlightCodeBlock . (dict "noClasses" false) }}
+{{- $label := or .Attributes.filename .Type }}
+<figure class="code">
+<figcaption><span class="code-name">{{ $label }}</span><button class="mono copy" type="button" data-copy hidden>{{ T "copy" }}</button></figcaption>
+{{ $r.Wrapped }}
+{{- with .Attributes.note }}<span class="code-note mono" role="note">{{ . }}</span>{{ end }}
+</figure>

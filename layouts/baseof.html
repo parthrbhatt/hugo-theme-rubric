@@ -1,0 +1,19 @@
+<!doctype html>
+{{- /* site.Language.Locale arrived in Hugo 0.158; older versions call it site.LanguageCode. */}}
+{{- $lang := "" }}{{ if ge hugo.Version "0.158.0" }}{{ $lang = site.Language.Locale }}{{ else }}{{ $lang = site.LanguageCode }}{{ end }}
+<html lang="{{ $lang | default "en" }}">
+<head>
+{{ partial "head.html" . }}
+</head>
+<body>
+<a class="skip" href="#main">{{ T "skipToContent" }}</a>
+<div class="wrap">
+{{ partial "header.html" . }}
+<main id="main">
+{{ block "main" . }}{{ end }}
+</main>
+{{ partial "footer.html" . }}
+{{ partial "search.html" . }}
+</div>
+</body>
+</html>

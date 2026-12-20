@@ -1,0 +1,5 @@
+{{- $has := gt (len (strings.TrimSpace .Plain)) 0 -}}
+{{- $out := printf `<i class="sw" style="--bg: %s"></i><span class="t">%s</span><span class="au">%s</span><span class="hide-s">%s</span><span class="mono meta r">%s</span>`
+  (partial "book-color.html" .) (htmlEscape .Title) (htmlEscape (.Params.author | default ""))
+  (cond (isset .Params "rating") (partial "stars.html" .Params.rating) "") (cond $has (T "notes") "") -}}
+{{- return ($out | safeHTML) -}}

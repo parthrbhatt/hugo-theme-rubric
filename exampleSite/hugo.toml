@@ -1,0 +1,29 @@
+# The demo site for the Rubric theme. From this folder: hugo server --themesDir ../..
+# (the theme's folder must be called hugo-theme-rubric, as it is when cloned).
+baseURL = "https://example.com/"
+title = "Rubric"
+theme = "hugo-theme-rubric"
+themesDir = "../.."
+capitalizeListTitles = false
+
+[params]
+  description = "A quiet, typographic Hugo theme for posts, projects and a bookshelf."
+  author = "Your Name"
+  footerNote = "No trackers, no cookies"
+
+[permalinks]
+  posts = "/posts/:contentbasename/"
+  projects = "/projects/:contentbasename/"
+  books = "/books/:contentbasename/"
+
+[taxonomies]
+  tag = "tags"
+
+[outputs]
+  home = ["HTML", "RSS"]
+  section = ["HTML", "RSS"]
+  taxonomy = ["HTML"]
+  term = ["HTML"]
+
+[markup.goldmark.renderer]
+  unsafe = false

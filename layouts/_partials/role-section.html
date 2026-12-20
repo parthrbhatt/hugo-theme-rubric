@@ -1,0 +1,4 @@
+{{- /* The section page that plays a part, or nothing. ("posts") */ -}}
+{{- $s := index (partialCached "roles.html" "") . }}
+{{- $out := false }}{{ if ne $s " " }}{{ with site.GetPage (printf "/%s" $s) }}{{ if eq .Kind "section" }}{{ $out = . }}{{ end }}{{ end }}{{ end }}
+{{- return $out -}}

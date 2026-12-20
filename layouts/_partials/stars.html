@@ -1,0 +1,2 @@
+{{- $k := int (. | default 0) -}}
+<span class="stars" role="img" aria-label="{{ T "ratingOf5" $k }}"><span class="on">{{ strings.Repeat $k "●" }}</span><span class="off">{{ strings.Repeat (sub 5 $k) "●" }}</span></span>

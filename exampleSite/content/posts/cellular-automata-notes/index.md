@@ -1,0 +1,18 @@
++++
+title = "Notes on cellular automata"
+date = 2026-10-05
+description = "Simple rules on a grid, and the patterns that come out of them."
+tags = ["code"]
++++
+
+Nullam eget ipsum et turpis anim tellus, eros quis eget quam irure et aliquet id. Pellentesque pretium duis eros donec tempor mollit nostrud id, officia tempor duis. Velit in mi risus velit mi voluptate ut sint sapien fermentum. Nostrud gravida odio mauris ea quam varius tellus officia elit eu lorem est. Commodo fugiat et nostrud deserunt, eu tincidunt eu eu occaecat exercitation voluptate elit nulla pellentesque reprehenderit nec. Occaecat esse risus sem cupidatat tempor donec maecenas exercitation amet proident congue do ullamco sem eu officia eros anim.
+
+Dolore velit eros voluptate tincidunt commodo exercitation *id* incididunt non pretium sunt minim lacus tincidunt veniam gravida fermentum excepteur tincidunt? Aliquip mollit dolor aliquip felis laboris est fermentum consectetur mollit culpa mauris do elit. Bibendum etiam aliqua a, malesuada tempor eu duis risus odio pariatur. Id curabitur consequat pellentesque ex ad duis ligula dolor sit nulla. Pharetra eu sunt congue, irure vehicula lorem commodo consectetur et. Ad turpis `duis` commodo *magna* nec esse aliquip? Etiam ea ex a id pharetra maecenas congue risus laboris eu anim et proident luctus a. Nisi eiusmod eros gravida proident voluptate nulla, tempor vulputate odio euismod voluptate. Amet etiam *risus* sed congue est tempor `reprehenderit` ullamco laboris risus est fermentum amet tellus gravida.
+
+{{< figure src="cells.mp4" alt="Rule 110, one row per frame." caption="Rule 110, one row per frame." >}}
+
+Nulla aliqua aute et etiam tempor *dolore* laborum elit incididunt neque nostrud nec a eros labore nisi. Mi et sint eu consectetur varius euismod magna pharetra commodo odio pellentesque minim nostrud nulla consequat integer anim. Eros ac pretium elit malesuada odio laborum eu tincidunt lacus sunt duis commodo commodo consequat sit ad lacus nulla. Nulla nostrud pharetra ullamco sint risus duis tempor tempor occaecat vehicula vehicula ut non ac.
+
+Lobortis malesuada donec occaecat vulputate irure malesuada mauris consequat tincidunt do ad laborum enim consequat nulla euismod orci. Sint nec pariatur *eget* veniam voluptate duis qui a mauris ullamco mi voluptate. Minim orci sunt donec sit eu deserunt et tincidunt sit tempor tellus. Laborum adipiscing exercitation id tempor fermentum quis pretium eros turpis qui labore. Consectetur maecenas commodo in lobortis voluptate aliquet id orci in lobortis esse occaecat incididunt, quis sollicitudin eu cupidatat et magna. Nulla odio ligula mi eros est id tincidunt nec nisi nulla aliquip pretium commodo culpa duis culpa consequat sollicitudin. Tempor nulla labore nulla eros enim magna est elit amet quam elit fermentum veniam elit id aute incididunt elit est.
+
+Luctus do ligula proident deserunt sollicitudin *labore* adipiscing. Exercitation tellus elit sit risus nulla a dolore mi ullamco, aliquet mi tellus. Adipiscing aliquip sapien est tempor tempor odio lorem risus pretium mauris tincidunt tellus ullamco commodo ut felis. Elit ligula turpis eget in a est sapien tempor et sit in luctus et curabitur elit cillum. Duis magna irure exercitation pretium consequat, *ea* nulla risus in voluptate eros nulla consequat turpis duis amet duis a. Aliqua voluptate et duis est aliquet eiusmod ea turpis fermentum irure maecenas ex. Ut nulla nostrud excepteur tempor a magna consequat? Eros odio tincidunt aliquet excepteur duis ac reprehenderit curabitur consectetur. Luctus `ipsum` varius tincidunt aliquet velit congue laboris quis mauris lobortis excepteur.

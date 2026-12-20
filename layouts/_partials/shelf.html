@@ -1,0 +1,5 @@
+{{- /* A shelf of spines: (dict "books" pages "scale" 1.0) */ -}}
+{{- $scale := .scale | default 1.0 -}}
+<div class="shelf" style="--sb: {{ math.Round (mul 8 $scale) }}px"><div>
+{{- range .books }}{{ partial "spine.html" (dict "page" . "scale" $scale "lift" true) }}{{ end -}}
+</div></div>

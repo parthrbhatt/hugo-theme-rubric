@@ -1,0 +1,16 @@
+{{- /* Hidden details Pagefind stores with each indexed page, for grouping and drawing search results.
+       kind: which group the result goes in ("posts", "projects", "books", "tags" or "pages"). sub: a fixed second line. */ -}}
+{{- $role := partialCached "role.html" . .Section }}
+{{- $kind := $role | default "pages" }}
+{{- if eq .Kind "term" }}{{ $kind = "tags" }}{{ end -}}
+<span hidden data-pagefind-meta="kind:{{ $kind }}"></span>
+<span hidden data-pagefind-meta="title[data-v]" data-v="{{ .Title }}"></span>
+
+{{- if eq $role "books" }}
+<span hidden data-pagefind-meta="spine[data-v]" data-v="{{ partial "book-color.html" . }}"></span>
+{{- $when := cond (eq .Params.status "reading") (T "readingNowLower") (T "finishedLower" (time.Format (T "monthFormat") .Date)) }}
+<span hidden data-pagefind-meta="sub[data-v]" data-v="{{ with .Params.author }}{{ . }} · {{ end }}{{ $when }}"></span>
+{{- end }}
+{{- if eq .Kind "term" }}
+<span hidden data-pagefind-meta="sub[data-v]" data-v="{{ partial "role-counts.html" .Pages }}"></span>
+{{- end }}

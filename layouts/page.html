@@ -1,0 +1,64 @@
+{{ define "main" }}
+{{- $role := partialCached "role.html" . .Section }}
+{{- $dated := and (not .Date.IsZero) (ne $role "") }}
+{{- $toc := and (ne .Params.toc false) (ge (len (findRE `<h2` .Content)) 2) }}
+<article class="post{{ if not $toc }} no-toc{{ end }}"{{ if ne .Params.search false }} data-pagefind-body{{ end }}>
+{{ partial "search-meta.html" . }}
+<header class="post-head">
+<div class="ph-main">
+{{- if $dated }}
+<p class="mono kicker" data-pagefind-ignore>{{ partial "mark-slot.html" (dict "page" . "size" 40 "class" "show-s") }}<span>
+{{- if eq $role "books" }}{{ if eq .Params.status "reading" }}{{ T "readingNow" }}{{ else }}{{ T "finished" (time.Format (T "monthFormat") .Date) }}{{ end }}{{ with .Params.rating }} · {{ partial "stars.html" . }}{{ end }}
+{{- else }}{{ time.Format (T "dateFormat") .Date }} · {{ T "minRead" .ReadingTime }}{{ end }}</span></p>
+{{- end }}
+<h1 class="display" data-pagefind-ignore>{{ .Title }}</h1>
+{{- $by := "" }}{{ with .Params.author }}{{ $by = T "byAuthor" . }}{{ end }}
+{{ with .Description | default $by }}<p class="dek">{{ . }}</p>{{ end }}
+<div data-pagefind-ignore>{{ partial "tags.html" . }}</div>
+</div>
+{{- if $dated }}{{ partial "mark-slot.html" (dict "page" . "size" 160 "class" "ph-mark hide-s" "fluid" true) }}{{ end }}
+</header>
+
+<div class="pbody">
+{{- if $toc }}
+<aside class="toc hide-s" aria-label="{{ T "contents" }}" data-pagefind-ignore>
+<p class="mono toc-label">{{ T "contents" }}</p>
+<div class="toc-track"><div class="toc-line" aria-hidden="true"><span data-progress></span></div>{{ .Fragments.ToHTML 2 2 false }}</div>
+</aside>
+<div class="toc-m show-s" data-pagefind-ignore>
+<details>
+<summary class="mono"><span data-current></span><span class="toc-m-open">{{ T "contentsOpen" }}</span></summary>
+{{ .Fragments.ToHTML 2 2 false }}
+</details>
+<div class="toc-m-bar" aria-hidden="true"><span data-progress></span></div>
+</div>
+{{- else }}
+<span class="hide-s"></span>
+{{- end }}
+<div class="prose">
+{{ partial "sidenotes.html" .Content }}
+{{- if $dated }}
+<footer class="filed">
+<span class="mono" data-pagefind-ignore>{{ T "filedUnder" }}</span>{{ partial "tags.html" . }}
+</footer>
+{{- end }}
+</div>
+</div>
+</article>
+
+{{- if eq $role "posts" }}
+{{- $all := (where site.RegularPages "Section" .Section).ByDate }}
+{{- /* In a date-ascending list, .Next is the older neighbour. */}}
+{{- $older := $all.Next . }}{{ $newer := $all.Prev . }}
+{{- if or $older $newer }}
+<nav class="pn" aria-label="{{ T "morePosts" }}">
+{{- with $older }}
+<a class="row pn-prev" href="{{ .RelPermalink }}">{{ partial "mark-slot.html" (dict "page" . "size" 72 "class" "mk") }}<span><span class="mono">{{ T "previous" }}</span><span class="t">{{ .Title }}</span></span></a>
+{{- else }}<span></span>{{ end }}
+{{- with $newer }}
+<a class="row pn-next" href="{{ .RelPermalink }}"><span><span class="mono">{{ T "next" }}</span><span class="t">{{ .Title }}</span></span>{{ partial "mark-slot.html" (dict "page" . "size" 72 "class" "mk") }}</a>
+{{- end }}
+</nav>
+{{- end }}
+{{- end }}
+{{ end }}

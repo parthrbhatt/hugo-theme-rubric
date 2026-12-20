@@ -1,0 +1,80 @@
+{{ define "main" }}
+{{- /* The About page. Your words, the line under your name (params.lede) and the "Elsewhere"
+       links (params.links) are in content/about.md. "Now" and "Writes about" fill themselves in. */}}
+{{- $seed := replaceRE `\.html$` "/" .RelPermalink }}
+{{- $roles := partialCached "roles.html" "" }}
+{{- $posts := (where site.RegularPages "Section" $roles.posts).ByDate.Reverse }}
+{{- $active := (where (where site.RegularPages "Section" $roles.projects) "Params.status" "active").ByDate.Reverse }}
+{{- $reading := (where (where site.RegularPages "Section" $roles.books) "Params.status" "reading").ByDate.Reverse }}
+<article class="about" data-pagefind-body>
+<span hidden data-pagefind-meta="kind:pages"></span>
+<span hidden data-pagefind-meta="title[data-v]" data-v="{{ .Title }}"></span>
+
+<header class="hero g12 abouthead">
+<div class="hero-main">
+<p class="mono kicker" data-pagefind-ignore><span class="show-s">{{ partial "mark.html" (dict "seed" $seed "style" "orbits" "size" 44) }}</span><span>{{ .Title }}</span></p>
+<h1 class="hero-t">{{ site.Params.author | default site.Title }}</h1>
+{{ with .Params.lede }}<p class="dek">{{ . }}</p>{{ end }}
+</div>
+<div class="hero-mark hide-s" aria-hidden="true">{{ partial "mark.html" (dict "seed" $seed "style" "orbits" "size" 200 "fluid" true) }}</div>
+</header>
+
+<section class="cblock">
+<h2 class="mono">{{ T "inShort" }}</h2>
+<div class="cbody prose-c">{{ .Content }}</div>
+</section>
+
+{{- if or $posts $active $reading }}
+<section class="cblock" data-pagefind-ignore>
+<h2 class="mono">{{ T "now" }}</h2>
+<div class="cbody">
+<dl class="now">
+{{- with index $posts 0 }}
+<div><dt class="mono">{{ T "nowWriting" }}</dt><dd><a class="t" href="{{ .RelPermalink }}">{{ .Title }}</a><span class="mono m">{{ time.Format (T "dateFormat") .Date }}</span></dd></div>
+{{- end }}
+{{- with index $active 0 }}
+<div><dt class="mono">{{ T "nowBuilding" }}</dt><dd>{{ if .Content }}<a class="t" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ else }}<a class="t" href="{{ with partial "role-section.html" "projects" }}{{ .RelPermalink }}{{ end }}">{{ .Title }}</a>{{ end }}<span class="mono m"><i class="dot live"></i>{{ with .Params.since }}{{ T "sinceYear" . }}{{ else }}{{ T "active" }}{{ end }}</span></dd></div>
+{{- end }}
+{{- with index $reading 0 }}
+<div><dt class="mono">{{ T "nowReading" }}</dt><dd>{{ if .Content }}<a class="t" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ else }}<a class="t" href="{{ with partial "role-section.html" "books" }}{{ .RelPermalink }}{{ end }}">{{ .Title }}</a>{{ end }}<span class="mono m">{{ with .Params.author }}{{ T "byAuthor" . }}{{ end }}</span></dd></div>
+{{- end }}
+</dl>
+</div>
+</section>
+{{- end }}
+
+{{- with site.Taxonomies.tags }}
+{{- $top := first 10 .ByCount }}
+{{- $max := 1 }}{{ range $top }}{{ $max = math.Max $max .Count }}{{ end }}
+<section class="cblock" data-pagefind-ignore>
+<h2 class="mono">{{ T "writesAbout" }}</h2>
+<div class="cbody">
+<ul class="cloud">
+{{- range $top }}
+<li style="--s: {{ div (float .Count) $max }}"><a href="{{ .Page.RelPermalink }}"><span class="k">{{ .Page.Title }}</span><span class="mono n">{{ .Count }}</span></a></li>
+{{- end }}
+</ul>
+{{ with site.GetPage "/tags" }}<a class="mono ln" href="{{ .RelPermalink }}">{{ T "allTagsMore" }}</a>{{ end }}
+</div>
+</section>
+{{- end }}
+
+<section class="cblock">
+<h2 class="mono">{{ T "elsewhere" }}</h2>
+<div class="cbody">
+<dl class="built links">
+{{- range .Params.links }}
+<div><dt class="mono">{{ .k }}</dt><dd><a href="{{ .url }}" rel="me">{{ .v }} ↗</a></dd></div>
+{{- end }}
+{{- with site.Params.email }}
+<div><dt class="mono">{{ T "email" }}</dt><dd><a href="mailto:{{ . }}">{{ . }}</a></dd></div>
+{{- end }}
+{{- with site.Home.OutputFormats.Get "rss" }}
+<div><dt class="mono">{{ T "rss" }}</dt><dd><a href="{{ .RelPermalink }}">{{ T "subscribe" }}</a></dd></div>
+{{- end }}
+</dl>
+{{ with site.GetPage "/colophon" }}<a class="mono ln" href="{{ .RelPermalink }}">{{ T "howMade" }}</a>{{ end }}
+</div>
+</section>
+</article>
+{{ end }}

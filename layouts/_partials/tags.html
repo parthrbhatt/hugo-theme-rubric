@@ -1,0 +1,9 @@
+{{- /* Tags as small outlined chips. Pass a page, or (dict "page" . "limit" 3). */ -}}
+{{- $p := . }}{{ $limit := 0 }}
+{{- if reflect.IsMap . }}{{ $p = .page }}{{ $limit = .limit | default 0 }}{{ end }}
+{{- with $p.GetTerms "tags" }}
+{{- $terms := . }}{{ if gt $limit 0 }}{{ $terms = first $limit . }}{{ end }}
+<ul class="chips" aria-label="{{ T "tags" }}">
+{{- range $terms }}<li><a class="chip" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}
+</ul>
+{{- end }}

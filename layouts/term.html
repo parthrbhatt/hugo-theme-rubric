@@ -1,0 +1,51 @@
+{{ define "main" }}
+{{- $pages := .Pages }}
+{{- $roles := partialCached "roles.html" "" }}
+{{- $groups := slice }}
+{{- range $id := slice "posts" "projects" "books" }}
+{{- with (where $pages "Section" (index $roles $id)).ByDate.Reverse }}{{ $groups = $groups | append (dict "id" $id "pages" .) }}{{ end }}
+{{- end }}
+{{- with (where $pages "Section" "not in" (slice $roles.posts $roles.projects $roles.books)).ByTitle }}{{ $groups = $groups | append (dict "id" "pages" "pages" .) }}{{ end }}
+
+{{- /* Tags that turn up on the same pages, most shared first. */}}
+{{- $self := .Title }}{{ $co := dict }}
+{{- range $pages }}{{ range .GetTerms "tags" }}{{ if ne .LinkTitle $self }}{{ $co = merge $co (dict .LinkTitle (add 1 (index $co .LinkTitle | default 0))) }}{{ end }}{{ end }}{{ end }}
+{{- $related := slice }}{{ range $k, $v := $co }}{{ $related = $related | append (dict "t" $k "n" $v) }}{{ end }}
+{{- $related = first 8 (sort (sort $related "t") "n" "desc") }}
+
+<header class="taghead">
+<div data-pagefind-body>
+{{ partial "search-meta.html" . }}
+<p class="mono crumb" data-pagefind-ignore><a class="ln" href="{{ .Parent.RelPermalink }}">{{ T "allTags" }}</a> <span aria-hidden="true">/</span> {{ T "tag" }}</p>
+<div class="pagehead">
+<h1 class="big">{{ .Title }}<sup class="mono" data-pagefind-ignore>{{ printf "%02d" (len $pages) }}</sup></h1>
+<p class="sub">{{ with .Description }}{{ . }}{{ else }}{{ T "taggedIntro" $self }}{{ if gt (len $groups) 1 }}: {{ $names := slice }}{{ range $groups }}{{ $names = $names | append (lower (partial "role-label.html" .id)) }}{{ end }}{{ delimit $names ", " " and " }}{{ end }}.{{ end }}</p>
+</div>
+</div>
+{{- if gt (len $groups) 1 }}
+<nav class="jump" aria-label="{{ T "onThisPage" }}">
+{{- range $groups }}<a href="#g-{{ .id }}"><span class="k">{{ partial "role-label.html" .id }}</span><span class="mono n">{{ len .pages }}</span><span class="mono" aria-hidden="true">↓</span></a>{{ end }}
+</nav>
+{{- end }}
+{{- with $related }}
+<div class="often"><span class="mono">{{ T "oftenWith" }}</span>
+<ul class="chips">{{ range . }}<li><a class="chip" href="{{ relURL (printf "tags/%s/" (urlize .t)) }}">{{ .t }} <span class="n">{{ .n }}</span></a></li>{{ end }}</ul>
+</div>
+{{- end }}
+</header>
+
+{{- range $groups }}
+<section class="tgroup" id="g-{{ .id }}">
+<h2 class="mono">{{ partial "role-label.html" .id }} <span class="n">{{ len .pages }}</span></h2>
+{{- $rows := .pages }}{{ $more := slice }}
+{{- if and (eq .id "posts") (gt (len .pages) 6) }}{{ $rows = first 5 .pages }}{{ $more = after 5 .pages }}{{ end }}
+{{- range $rows }}{{ partial "tag-row.html" . }}{{ end }}
+{{- with $more }}
+<details class="more">
+<summary class="mono">{{ T "showMore" (len .) }} <span aria-hidden="true">↓</span></summary>
+{{- range . }}{{ partial "tag-row.html" . }}{{ end }}
+</details>
+{{- end }}
+</section>
+{{- end }}
+{{ end }}

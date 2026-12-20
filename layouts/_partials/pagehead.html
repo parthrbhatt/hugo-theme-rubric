@@ -1,0 +1,5 @@
+{{- /* Big section title with its count, and the section's description. (dict "title" … "count" 4 "sub" …) */ -}}
+<header class="pagehead">
+<h1 class="big">{{ .title }}{{ with .count }}<sup class="mono">{{ printf "%02d" . }}</sup>{{ end }}</h1>
+{{ with .sub }}<p class="sub">{{ . }}</p>{{ end }}
+</header>

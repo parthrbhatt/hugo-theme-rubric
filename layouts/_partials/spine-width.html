@@ -1,0 +1,4 @@
+{{- /* Spine width in px at scale 1: from front matter pages, else a stand-in picked by the title. */ -}}
+{{- $h := sha256 .Title -}}
+{{- $pages := .Params.pages | default (add 200 (mul 2 (int (printf "0x%s" (substr $h 2 2))))) -}}
+{{- return (math.Min 64 (math.Max 34 (add 24 (div (float $pages) 20)))) -}}

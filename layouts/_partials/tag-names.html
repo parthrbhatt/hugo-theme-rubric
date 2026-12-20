@@ -1,0 +1,3 @@
+{{- /* Tags as plain text inside a link row, where nested links aren't allowed. */ -}}
+{{- $p := .page }}{{ $terms := $p.GetTerms "tags" }}{{ with .limit }}{{ $terms = first . $terms }}{{ end -}}
+<span class="mono tagtext">{{ range $i, $t := $terms }}{{ if $i }} · {{ end }}{{ $t.LinkTitle }}{{ end }}</span>

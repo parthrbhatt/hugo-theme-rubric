@@ -1,0 +1,4 @@
+{{- /* A book's spine colour: front matter color, else one from the palette picked by its title. */ -}}
+{{- $palette := slice "#1f3a2e" "#7a2e22" "#1e2a4a" "#d9cfb4" "#2b2b2e" "#5b6b4f" "#7d5f2a" "#3b5670" "#e6dfd2" "#151515" "#8c3b2b" "#2f4a3d" -}}
+{{- $h := sha256 .Title -}}
+{{- return (.Params.color | default (index $palette (mod (int (printf "0x%s" (substr $h 0 2))) (len $palette)))) -}}

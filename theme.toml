@@ -1,0 +1,13 @@
+name = "Rubric"
+description = "A quiet, typographic theme for personal sites: posts, projects and a bookshelf, with marks drawn from each page's address, built-in search, dark mode and social cards."
+license = "MIT"
+licenselink = "https://github.com/parthrbhatt/hugo-theme-rubric/blob/main/LICENSE"
+homepage = "https://github.com/parthrbhatt/hugo-theme-rubric"
+demosite = "https://parthbhatt.dev/"
+tags = ["blog", "personal", "minimal", "typography", "dark mode", "search", "books", "portfolio"]
+features = ["dark mode", "search (Pagefind)", "table of contents", "margin notes", "social cards", "syntax highlighting", "bookshelf", "translatable labels", "automatic menu"]
+min_version = "0.146.0"
+
+[author]
+  name = "Parth Bhatt"
+  homepage = "https://parthbhatt.dev/"

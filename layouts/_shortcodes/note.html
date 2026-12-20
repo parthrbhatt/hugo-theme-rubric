@@ -1,0 +1,3 @@
+{{- /* A margin note: {{< note >}}**Block public access.** CloudFront doesn’t need it.{{< /note >}}
+     Sits in the right margin beside the paragraph that follows it; on narrow screens, above it. */ -}}
+<aside class="mn" role="note"><span class="mono mn-label"><span aria-hidden="true"></span>{{ .Get "label" | default "Note" }}</span>{{ .Inner | .Page.RenderString }}</aside>

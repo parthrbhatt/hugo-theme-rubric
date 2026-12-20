@@ -1,0 +1,21 @@
+{{ define "main" }}
+{{- /* The posts, projects and books sections (whatever they are called, see params.sections) each
+       have a page of their own in _partials/sections/. Any other section: its pages, newest first. */}}
+{{- with partialCached "role.html" . .Section }}
+{{- partial (printf "sections/%s.html" .) $ }}
+{{- else }}
+<section class="intro">
+<h1 class="display">{{ .Title }}</h1>
+{{ with .Description }}<p class="dek">{{ . }}</p>{{ end }}
+</section>
+{{- with .Pages }}
+<ul class="plain-list">
+{{- range .ByDate.Reverse }}
+<li><a href="{{ .RelPermalink }}"><span class="t">{{ .Title }}</span></a><span class="mono meta">{{ time.Format (T "monthFormat") .Date }}</span></li>
+{{- end }}
+</ul>
+{{- else }}
+<p class="mono empty">{{ T "nothingYet" }}</p>
+{{- end }}
+{{- end }}
+{{ end }}

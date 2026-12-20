@@ -1,0 +1,14 @@
+{{ define "main" }}
+{{- $terms := .Data.Terms.Alphabetical }}
+{{ partial "pagehead.html" (dict "title" (strings.FirstUpper .Title) "count" (len $terms) "sub" (.Description | default (T "tagsIntro"))) }}
+{{- with $terms }}
+{{- $max := 1 }}{{ range . }}{{ $max = math.Max $max .Count }}{{ end }}
+<ul class="cloud">
+{{- range . }}
+<li style="--s: {{ div (float .Count) $max }}"><a href="{{ .Page.RelPermalink }}" title="{{ partial "role-counts.html" .Pages }}"><span class="k">{{ .Page.Title }}</span><span class="mono n">{{ .Count }}</span></a></li>
+{{- end }}
+</ul>
+{{- else }}
+<p class="mono empty">{{ T "noTags" }}</p>
+{{- end }}
+{{ end }}

@@ -1,0 +1,8 @@
+{{- /* "3 posts · 1 project": what a set of pages holds, by part. (Pages.) */ -}}
+{{- $pages := . }}{{ $r := partialCached "roles.html" "" }}
+{{- $parts := slice }}
+{{- range slice (slice "posts" "postCount") (slice "projects" "projectCount") (slice "books" "bookCount") }}
+{{- $key := index . 1 }}
+{{- with where $pages "Section" (index $r (index . 0)) }}{{ $parts = $parts | append (T $key (len .)) }}{{ end }}
+{{- end }}
+{{- return (delimit $parts " · ") -}}

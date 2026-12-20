@@ -1,0 +1,12 @@
+{{- /* One image for a figure: raster images are resized to WebP at two widths. */ -}}
+{{- $r := .res }}
+{{- $cls := .class }}
+{{- if and (eq $r.ResourceType "image") (in (slice "png" "jpg" "jpeg" "webp") $r.MediaType.SubType) }}
+{{- $w := $r.Width }}
+{{- $a := cond (gt $w 1000) ($r.Resize "1000x webp q82") ($r.Process "webp q82") }}
+{{- $set := slice (printf "%s %dw" $a.RelPermalink $a.Width) }}
+{{- if gt $w 1600 }}{{ $b := $r.Resize "2000x webp q80" }}{{ $set = $set | append (printf "%s %dw" $b.RelPermalink $b.Width) }}{{ end }}
+<img{{ with $cls }} class="{{ . }}"{{ end }} src="{{ $a.RelPermalink }}" srcset="{{ delimit $set ", " }}" sizes="(min-width: 1240px) 996px, 100vw" width="{{ $a.Width }}" height="{{ $a.Height }}" alt="{{ .alt }}" loading="lazy" decoding="async">
+{{- else }}
+<img{{ with $cls }} class="{{ . }}"{{ end }} src="{{ $r.RelPermalink }}"{{ with $r.Width }} width="{{ . }}" height="{{ $r.Height }}"{{ end }} alt="{{ .alt }}" loading="lazy" decoding="async">
+{{- end -}}

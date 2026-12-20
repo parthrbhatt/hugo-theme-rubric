@@ -1,0 +1,25 @@
+<footer class="site-foot">
+<div>
+<div class="wordmark">{{ site.Title }}</div>
+<div class="mono foot-meta">
+<span>© {{ now.Year }}</span>
+{{- with getenv "HUGO_GIT_SHA" }}{{ $short := substr . 0 7 }}
+<span>{{ T "version" }} <span class="sha">{{ $short }}</span></span>
+{{- else }}
+<span>{{ T "version" }} {{ T "versionDev" }}</span>
+{{- end }}
+{{- /* params.footerNote: a short line about the site, such as "No trackers, no cookies". The page's weight follows it. */}}
+{{- with site.Params.footerNote }}
+<span>{{ . }}<span data-weight-line hidden>, <span data-weight title="{{ T "weightTitle" }}"></span></span></span>
+{{- else }}
+<span data-weight-line hidden><span data-weight title="{{ T "weightTitle" }}"></span></span>
+{{- end }}
+</div>
+</div>
+<div class="mono foot-links">
+{{- with site.Params.email }}<a href="mailto:{{ . }}">{{ T "email" }} ↗</a>{{ end }}
+{{- with site.Home.OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">{{ T "rss" }}</a>{{ end }}
+{{- with site.GetPage "/colophon" }}<a href="{{ .RelPermalink }}">{{ T "colophon" }}</a>{{ end }}
+<button class="mono theme-toggle" type="button" data-theme-toggle><span class="dot" aria-hidden="true"></span><span data-theme-label>{{ T "darkTheme" }}</span></button>
+</div>
+</footer>

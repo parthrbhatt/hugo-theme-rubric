@@ -1,0 +1,8 @@
+# Settings the Rubric theme brings with it. A site's own hugo.toml overrides any of these.
+
+[module]
+  [module.hugoVersion]
+    # The layouts use the folder structure introduced in Hugo 0.146.0.
+    # The standard edition is enough: no "extended" features are needed.
+    min = "0.146.0"
+    extended = false

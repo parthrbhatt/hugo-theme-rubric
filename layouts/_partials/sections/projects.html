@@ -1,0 +1,25 @@
+{{- /* The projects section. (The section page.) Project front matter: status ("active", "paused", "done"), stack = [..], since = "2024",
+       source = "https://…", writeup = "/posts/slug/". */}}
+{{- $pages := .Pages.ByDate.Reverse }}
+{{ partial "pagehead.html" (dict "title" .Title "count" (len $pages) "sub" .Description) }}
+{{- range $pages }}
+{{- $has := gt (len (strings.TrimSpace .Plain)) 0 }}
+<article class="row pj g12">
+<div class="pj-mark">{{ partial "mark-slot.html" (dict "page" . "size" 96 "fluid" true) }}</div>
+<div class="pj-main">
+<h2 class="t">{{ if $has }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ else }}{{ .Title }}{{ end }}</h2>
+{{ with .Description }}<p class="d">{{ . }}</p>{{ end }}
+<p class="mono links">
+{{- with .Params.source }}<a class="ln" href="{{ . }}">{{ T "source" }}</a>{{ end }}
+{{- with .Params.writeup }}<a class="ln" href="{{ relURL . }}">{{ T "writeup" }}</a>{{ else }}{{ if $has }}<a class="ln" href="{{ .RelPermalink }}">{{ T "writeup" }}</a>{{ end }}{{ end -}}
+</p>
+</div>
+<dl class="mono spec">
+{{- with .Params.status }}<div><dt>{{ T "status" }}</dt><dd><i class="dot{{ if eq . "active" }} live{{ end }}"></i>{{ . }}</dd></div>{{ end }}
+{{- with .Params.stack }}<div><dt>{{ T "stack" }}</dt><dd>{{ delimit . ", " }}</dd></div>{{ end }}
+<div><dt>{{ T "since" }}</dt><dd>{{ .Params.since | default (.Date.Format "2006") }}</dd></div>
+</dl>
+</article>
+{{- else }}
+<p class="mono empty">{{ T "nothingYet" }}</p>
+{{- end }}

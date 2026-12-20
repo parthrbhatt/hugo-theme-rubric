@@ -1,0 +1,6 @@
+{{- /* A page's part: "posts", "projects", "books", or "" for anything else. (A page.) */ -}}
+{{- $role := "" }}
+{{- with .Section }}{{ $s := . }}
+{{- range $k, $v := partialCached "roles.html" "" }}{{ if eq $v $s }}{{ $role = $k }}{{ end }}{{ end }}
+{{- end }}
+{{- return $role -}}

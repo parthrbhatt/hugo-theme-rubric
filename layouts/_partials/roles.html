@@ -1,0 +1,14 @@
+{{- /* Which section plays each part, as set in params.sections:
+         [params.sections]
+         posts = "blog"      # dated posts: index, tag filter, previous and next
+         projects = "work"   # project cards with status and stack
+         books = ""          # "" turns a part off
+       Unset parts use the section of the same name. A part that is off maps to " ", which
+       no section is called, so lookups by section name find nothing. Call with partialCached. */ -}}
+{{- $r := dict "posts" "posts" "projects" "projects" "books" "books" }}
+{{- with site.Params.sections }}
+{{- range $k, $v := . }}
+{{- if in (slice "posts" "projects" "books") $k }}{{ $r = merge $r (dict $k (or $v " ")) }}{{ end }}
+{{- end }}
+{{- end }}
+{{- return $r -}}

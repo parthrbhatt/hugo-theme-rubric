@@ -1,0 +1,73 @@
+{{ define "main" }}
+{{- /* The Colophon. Text that's yours to edit is in content/colophon.md: the "Built with" rows
+       (params.built), and the body, shown under params.bodyTitle ("Notes" if unset).
+       The rest describes the theme itself. */}}
+{{- $seed := replaceRE `\.html$` "/" .RelPermalink }}
+{{- $hash := sha256 (printf "%s#0" $seed) }}
+{{- $sha := getenv "HUGO_GIT_SHA" }}
+<article class="colophon" data-pagefind-body>
+<span hidden data-pagefind-meta="kind:pages"></span>
+<span hidden data-pagefind-meta="title[data-v]" data-v="{{ .Title }}"></span>
+{{ partial "pagehead.html" (dict "title" .Title "sub" .Description) }}
+
+<section class="cblock">
+<h2 class="mono">{{ T "theMarks" }}</h2>
+<div class="cbody cmarks">
+<figure>{{ partial "mark.html" (dict "seed" $seed "style" "orbits" "size" 200 "fluid" true) }}<figcaption class="mono">{{ $seed }}</figcaption></figure>
+<div>
+<p>{{ T "marksText" }}</p>
+<ol class="steps">
+<li><span class="mono">01</span><span>{{ T "marksStep1" }} <code>{{ $seed }}</code></span></li>
+<li><span class="mono">02</span><span>{{ T "marksStep2" }} <code>{{ substr $hash 0 32 }}…</code></span></li>
+<li><span class="mono">03</span><span>{{ T "marksStep3" }}</span></li>
+<li><span class="mono">04</span><span>{{ T "marksStep4" }}</span></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="cblock">
+<h2 class="mono">{{ T "type" }}</h2>
+<div class="cbody">
+<div class="face"><span class="s s-disp">Aa Bb 004</span><span><b>Instrument Serif</b><i class="mono">{{ T "typeDisplay" }}</i></span></div>
+<div class="face"><span class="s s-body">{{ T "typeBodySample" }}</span><span><b>Rubric Serif</b><i class="mono">{{ T "typeBody" }}</i></span></div>
+<div class="face"><span class="s s-mono">$ hugo --minify</span><span><b>Rubric Mono</b><i class="mono">{{ T "typeMono" }}</i></span></div>
+</div>
+</section>
+
+<section class="cblock">
+<h2 class="mono">{{ T "colour" }}</h2>
+<div class="cbody swatches">
+{{- range slice (slice "paper" (T "colourPaper") (T "colourPaperUse") "#f4f2ec" "#141311") (slice "ink" (T "colourInk") (T "colourInkUse") "#151515" "#ece8df") (slice "acc" (T "colourAccent") (T "colourAccentUse") "#e0451f" "#f0613a") (slice "g2" (T "colourPencil") (T "colourPencilUse") "#55524c" "#a9a499") }}
+<div><i style="background: var(--{{ index . 0 }})"></i><b>{{ index . 1 }}</b><span class="mono">{{ index . 2 }}</span><span class="mono hex"><span class="only-light">{{ index . 3 }}</span><span class="only-dark">{{ index . 4 }}</span></span></div>
+{{- end }}
+</div>
+</section>
+
+{{- with .Params.built }}
+<section class="cblock">
+<h2 class="mono">{{ T "builtWith" }}</h2>
+<div class="cbody">
+<dl class="built">{{ range . }}<div><dt class="mono">{{ .k }}</dt><dd>{{ .v }}</dd></div>{{ end }}</dl>
+</div>
+</section>
+{{- end }}
+
+<section class="cblock">
+<h2 class="mono">{{ .Params.bodyTitle | default (T "colophonNotes") }}</h2>
+<div class="cbody prose-c">
+{{ .Content }}
+<p data-weight-line hidden>{{ T "pageWeighs" `<span data-weight></span>` | safeHTML }}</p>
+</div>
+</section>
+
+<section class="cblock" data-pagefind-ignore>
+<h2 class="mono">{{ T "thisBuild" }}</h2>
+<div class="cbody stats">
+<div><span class="mono">{{ T "version" }}</span>{{ with $sha }}<span class="v">{{ substr . 0 7 }}</span>{{ else }}<span class="v">{{ T "versionDev" }}</span>{{ end }}</div>
+<div><span class="mono">{{ T "built" }}</span><span class="d">{{ time.Format (T "dateFormat") now }}</span></div>
+<div><span class="mono">{{ T "thisPage" }}</span><span class="d" data-weight>…</span></div>
+</div>
+</section>
+</article>
+{{ end }}

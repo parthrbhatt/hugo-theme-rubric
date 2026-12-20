@@ -1,0 +1,43 @@
+{{- /*
+  A mark drawn from a seed (normally the page's address), so the same address
+  always gives the same drawing and renaming a post keeps it.
+    (dict "seed" "/posts/x/" "style" "orbits|dots" "size" 48 "fluid" false "class" "")
+  Bytes: SHA-256 of "seed#0", "seed#1", "seed#2", concatenated.
+  The same maths as the design files, so marks match the approved designs.
+*/ -}}
+{{- $seed := .seed }}{{ $style := .style | default "orbits" }}{{ $size := .size | default 48 }}
+{{- $hex := "" }}{{ range seq 0 2 }}{{ $hex = print $hex (sha256 (printf "%s#%d" $seed .)) }}{{ end }}
+{{- $b := slice }}{{ range seq 0 95 }}{{ $b = $b | append (int (printf "0x%s" (substr $hex (mul . 2) 2))) }}{{ end }}
+{{- $sw := printf `fill="none" stroke-width="%.2f" stroke-linecap="round"` (math.Max 1.3 (div (float $size) 140)) }}
+{{- $inner := "" }}
+{{- if eq $style "dots" }}
+  {{- $n := 6 }}{{ $c := div 100.0 $n }}{{ $parts := slice }}{{ $big := slice }}
+  {{- range seq 0 35 }}
+    {{- $v := mod (index $b .) 10 }}
+    {{- $r := cond (lt $v 4) 0.0 (cond (lt $v 7) 1.7 (cond (lt $v 9) 3.3 5.6)) }}
+    {{- if gt $r 0.0 }}{{ $parts = $parts | append (dict "i" . "r" $r) }}{{ end }}
+    {{- if ge $r 3.3 }}{{ $big = $big | append . }}{{ end }}
+  {{- end }}
+  {{- $acc := -1 }}
+  {{- if $big }}{{ $acc = index $big (mod (index $b 91) (len $big)) }}{{ else if $parts }}{{ $acc = (index $parts 0).i }}{{ end }}
+  {{- range $parts }}
+    {{- $i := .i }}
+    {{- $col := cond (eq $i $acc) "; fill: var(--acc)" "" }}
+    {{- $inner = print $inner (printf `<circle class="c" style="animation-delay: %dms%s" cx="%.2f" cy="%.2f" r="%v" fill="currentColor"></circle>` (mul $i 20) $col (add (mul (float (mod $i $n)) $c) (div $c 2)) (add (mul (float (div $i $n)) $c) (div $c 2)) .r) }}
+  {{- end }}
+{{- else }}
+  {{- $acc := mod (index $b 93) 4 }}
+  {{- range $k, $R := slice 12 22 32 42 }}
+    {{- $a0 := mul (div (float (index $b (mul 3 $k))) 255) 2 math.Pi }}
+    {{- $span := mul (div (float (add 100 (mod (index $b (add (mul 3 $k) 1)) 220))) 180) math.Pi }}
+    {{- $a1 := add $a0 $span }}
+    {{- $large := cond (gt $span math.Pi) 1 0 }}
+    {{- $x0 := add 50 (mul $R (math.Cos $a0)) }}{{ $y0 := add 50 (mul $R (math.Sin $a0)) }}
+    {{- $x1 := add 50 (mul $R (math.Cos $a1)) }}{{ $y1 := add 50 (mul $R (math.Sin $a1)) }}
+    {{- $stroke := cond (eq $k $acc) `style="stroke: var(--acc)" stroke="currentColor"` `stroke="currentColor"` }}
+    {{- $fill := cond (eq $k $acc) `style="fill: var(--acc)" fill="currentColor"` `fill="currentColor"` }}
+    {{- $inner = print $inner (printf `<g class="o"><path d="M%.2f %.2fA%d %d 0 %d 1 %.2f %.2f" %s %s></path><circle cx="%.2f" cy="%.2f" r="%.2f" %s></circle></g>` $x0 $y0 $R $R $large $x1 $y1 $stroke $sw $x1 $y1 (math.Max 2.6 (div (float $size) 60)) $fill) }}
+  {{- end }}
+{{- end }}
+{{- $dim := cond .fluid (printf `width="%d" height="%d" style="width: 100%%; max-width: %dpx; height: auto"` $size $size $size) (printf `width="%d" height="%d"` $size $size) }}
+{{- printf `<svg class="mark mark-%s%s" %s viewBox="0 0 100 100" aria-hidden="true" focusable="false">%s</svg>` $style (cond (ne (.class | default "") "") (print " " .class) "") $dim $inner | safeHTML -}}

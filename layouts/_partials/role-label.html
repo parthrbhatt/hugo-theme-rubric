@@ -1,0 +1,8 @@
+{{- /* What a part is called on this site: its section's title, so a renamed section keeps its
+       own name. A page may also pass "tags" or "pages". ("posts") */ -}}
+{{- $out := "" }}
+{{- if eq . "tags" }}{{ $out = T "tags" }}
+{{- else if eq . "pages" }}{{ $out = T "searchPages" }}
+{{- else }}{{ with partial "role-section.html" . }}{{ $out = .LinkTitle }}{{ else }}{{ $out = strings.FirstUpper . }}{{ end }}
+{{- end }}
+{{- return $out -}}

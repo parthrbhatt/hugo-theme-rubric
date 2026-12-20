@@ -1,0 +1,24 @@
+{{- /* The books section. (The section page.) Book front matter: author, status ("reading" or "finished"), rating (1–5),
+       date (when finished, or started while reading), color = "#1f3a2e", pages = 320.
+       Anything in the body becomes the book's notes. */}}
+{{- $books := sort .Pages "Date" "asc" }}
+{{ partial "pagehead.html" (dict "title" .Title "count" (len $books) "sub" .Description) }}
+{{- with $books }}
+<div class="shelves">
+{{ partial "shelves.html" (dict "books" . "scale" 1.15 "width" 1040) }}
+<p class="mono cap">{{ T "shelfHint" }}</p>
+</div>
+{{- $done := where . "Params.status" "!=" "reading" }}
+{{- range ($done.GroupByDate "2006").Reverse }}
+<section class="block">
+<div class="block-head"><h2 class="mono">{{ T "readIn" .Key }}</h2><span class="mono meta">{{ len .Pages }}</span></div>
+{{- range .Pages.ByDate.Reverse }}
+{{- $has := gt (len (strings.TrimSpace .Plain)) 0 }}
+{{- $cells := partial "book-row.html" . }}
+{{- if $has }}<a class="row bk" href="{{ .RelPermalink }}">{{ $cells }}</a>{{ else }}<div class="row bk">{{ $cells }}</div>{{ end }}
+{{- end }}
+</section>
+{{- end }}
+{{- else }}
+<p class="mono empty">{{ T "nothingYet" }}</p>
+{{- end }}

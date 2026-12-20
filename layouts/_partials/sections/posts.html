@@ -1,0 +1,32 @@
+{{- /* The posts section: every post, with tag chips that filter the list. (The section page.) */}}
+{{- $pages := .Pages.ByDate.Reverse }}
+{{ partial "pagehead.html" (dict "title" .Title "count" (len $pages) "sub" .Description) }}
+{{- with $pages }}
+{{- $tags := slice }}{{ range . }}{{ range .GetTerms "tags" }}{{ $tags = $tags | append .LinkTitle }}{{ end }}{{ end }}
+{{- $counts := dict }}{{ range $tags }}{{ $counts = merge $counts (dict . (add 1 (index $counts . | default 0))) }}{{ end }}
+<nav class="filters" aria-label="{{ T "filterByTag" }}">
+<ul class="chips">
+<li><a class="chip on" href="{{ $.RelPermalink }}" data-filter="" aria-pressed="true">{{ T "all" }} <span class="n">{{ len $pages }}</span></a></li>
+{{- range $t, $n := $counts }}
+<li><a class="chip" href="{{ relURL (printf "tags/%s/" (urlize $t)) }}" data-filter="{{ $t }}" aria-pressed="false">{{ $t }} <span class="n">{{ $n }}</span></a></li>
+{{- end }}
+</ul>
+</nav>
+<div class="list" data-list>
+{{- range . }}
+{{- $names := slice }}{{ range .GetTerms "tags" }}{{ $names = $names | append .LinkTitle }}{{ end }}
+<article class="row wr" data-tags="{{ delimit $names "|" }}">
+<a class="wr-mark" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "mark-slot.html" (dict "page" . "size" 120 "fluid" true) }}</a>
+<div class="wr-body">
+<h2 class="t"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+{{ with .Description }}<p class="d">{{ . }}</p>{{ end }}
+{{ partial "tags.html" . }}
+</div>
+<p class="mono meta">{{ time.Format (T "dateFormat") .Date }} · {{ T "minShort" .ReadingTime }}</p>
+</article>
+{{- end }}
+</div>
+<p class="mono empty" data-empty hidden>{{ T "nothingWithTag" }}</p>
+{{- else }}
+<p class="mono empty">{{ T "nothingYet" }}</p>
+{{- end }}

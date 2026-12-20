@@ -1,0 +1,8 @@
+{{- /* Publishes search-icons.json: page address → its mark, for search results. Kept out of the
+       Pagefind index, which would search it. Called once, from the home page. */ -}}
+{{- $out := dict }}
+{{- $roles := partialCached "roles.html" "" }}
+{{- range $p := where site.RegularPages "Section" "in" (slice $roles.posts $roles.projects) }}
+{{- with partial "mark-slot.html" (dict "page" $p "size" 32) }}{{ $out = merge $out (dict $p.RelPermalink (string .)) }}{{ end }}
+{{- end }}
+{{- (resources.FromString "search-icons.json" ($out | jsonify)).Publish -}}

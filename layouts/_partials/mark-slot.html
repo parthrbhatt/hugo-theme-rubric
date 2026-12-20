@@ -1,0 +1,13 @@
+{{- /*
+  A page's mark: Orbits for posts, Dots for projects, drawn from the page's
+  address. Set `mark = "…"` in front matter to keep a mark after a move.
+    (dict "page" . "size" 48 "class" "" "fluid" false)
+*/ -}}
+{{- $p := .page }}
+{{- $style := index (dict "posts" "orbits" "projects" "dots") (partialCached "role.html" $p $p.Section) }}
+{{- with $style }}
+{{- /* Seed from the clean address (/posts/x/), even in builds that use .html files. */}}
+{{- $seed := $p.Params.mark | default (replaceRE `\.html$` "/" $p.RelPermalink) }}
+{{- $args := dict "seed" $seed "style" . "size" ($.size | default 48) "fluid" ($.fluid | default false) "class" ($.class | default "") }}
+{{- partialCached "mark.html" $args $seed . $args.size $args.fluid $args.class }}
+{{- end -}}

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 580">
+<defs>
+<marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--g3)"/></marker>
+<marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--acc)"/></marker>
+</defs>
+<rect style="fill:none"/>
+<text x="40" y="70" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="2" style="fill:var(--g2)">SERVING A PAGE</text>
+<rect x="40" y="100" width="220" height="92" rx="0" stroke-width="1.5" style="fill:var(--fig-box);stroke:var(--rule)"/>
+<text x="60" y="138" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="600" style="fill:var(--ink)">Reader</text>
+<text x="60" y="164" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" style="fill:var(--g2)">Browser</text>
+<rect x="330" y="100" width="230" height="92" rx="0" stroke-width="1.5" style="fill:var(--fig-box);stroke:var(--rule)"/>
+<text x="350" y="138" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="600" style="fill:var(--ink)">Route 53</text>
+<text x="350" y="164" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" style="fill:var(--g2)">A / AAAA alias records</text>
+<rect x="630" y="100" width="270" height="180" rx="0" stroke-width="1.5" style="fill:var(--fig-box);stroke:var(--rule)"/>
+<text x="650" y="138" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="600" style="fill:var(--ink)">CloudFront</text>
+<text x="650" y="164" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" style="fill:var(--g2)">CDN, HTTPS via ACM certificate</text>
+<text x="650" y="186" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" style="fill:var(--g2)">Function: www → apex redirect</text>
+<text x="650" y="208" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" style="fill:var(--g2)">403 → /404.html</text>
+<rect x="1060" y="100" width="260" height="114" rx="0" stroke-width="1.5" style="fill:var(--fig-box);stroke:var(--rule)"/>
+<text x="1080" y="138" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="600" style="fill:var(--ink)">S3 bucket</text>
+<text x="1080" y="164" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" style="fill:var(--g2)">Private, versioned,</text>
+<text x="1080" y="186" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" style="fill:var(--g2)">encrypted</text>
+<path d="M260,146 L322,146" fill="none" stroke-width="2" marker-end="url(#arr-g)" style="stroke:var(--g3)"/>
+<path d="M560,146 L622,146" fill="none" stroke-width="2" marker-end="url(#arr-g)" style="stroke:var(--g3)"/>
+<path d="M900,146 L1052,146" fill="none" stroke-width="2" marker-end="url(#arr-g)" style="stroke:var(--g3)"/>
+<text x="976" y="134" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" text-anchor="middle" style="fill:var(--g3)">Origin access control</text>
+<line x1="40" y1="350" x2="1320" y2="350" stroke-width="1.5" stroke-dasharray="6 6" style="stroke:var(--rule)"/>
+<text x="40" y="410" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="2" style="fill:var(--g2)">DEPLOYING A CHANGE</text>
+<rect x="40" y="440" width="220" height="92" rx="0" stroke-width="1.5" style="fill:var(--fig-box);stroke:var(--fig-tint)"/>
+<text x="60" y="478" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="600" style="fill:var(--ink)">Run deploy</text>
+<text x="60" y="504" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" style="fill:var(--g2)">Manual workflow run</text>
+<rect x="330" y="440" width="230" height="92" rx="0" stroke-width="1.5" style="fill:var(--fig-box);stroke:var(--fig-tint)"/>
+<text x="350" y="478" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="600" style="fill:var(--ink)">GitHub Actions</text>
+<text x="350" y="504" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" style="fill:var(--g2)">hugo --minify</text>
+<rect x="630" y="440" width="270" height="92" rx="0" stroke-width="1.5" style="fill:var(--fig-box);stroke:var(--fig-tint)"/>
+<text x="650" y="478" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="600" style="fill:var(--ink)">IAM deploy role</text>
+<text x="650" y="504" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" style="fill:var(--g2)">Assumed with OIDC,</text>
+<text x="650" y="526" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" style="fill:var(--g2)">no stored keys</text>
+<path d="M260,486 L322,486" fill="none" stroke-width="2" marker-end="url(#arr-a)" style="stroke:var(--acc)"/>
+<path d="M560,486 L622,486" fill="none" stroke-width="2" marker-end="url(#arr-a)" style="stroke:var(--acc)"/>
+<text x="591" y="474" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" text-anchor="middle" style="fill:var(--acc)">OIDC token</text>
+<path d="M765,440 L765,288" fill="none" stroke-width="2" marker-end="url(#arr-a)" style="stroke:var(--acc)"/>
+<text x="778" y="380" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" text-anchor="start" style="fill:var(--acc)">create-invalidation</text>
+<path d="M900,486 L1190,486 L1190,222" fill="none" stroke-width="2" marker-end="url(#arr-a)" style="stroke:var(--acc)"/>
+<text x="1204" y="380" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" text-anchor="start" style="fill:var(--acc)">aws s3 sync</text>
+</svg>

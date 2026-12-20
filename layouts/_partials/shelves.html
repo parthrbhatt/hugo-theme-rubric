@@ -1,0 +1,12 @@
+{{- /* Books packed onto shelves that fill a given width: (dict "books" pages "scale" 1.15 "width" 1000 "max" 0)
+       With "max" > 0, only the first that many shelves are drawn. */ -}}
+{{- $scale := .scale | default 1.0 }}{{ $budget := .width | default 1000 }}
+{{- $rows := slice }}{{ $row := slice }}{{ $used := 0.0 }}
+{{- range .books }}
+{{- $w := add (mul $scale (partial "spine-width.html" .)) 6 }}
+{{- if and (gt (len $row) 0) (gt (add $used $w) $budget) }}{{ $rows = $rows | append (slice $row) }}{{ $row = slice }}{{ $used = 0.0 }}{{ end }}
+{{- $row = $row | append . }}{{ $used = add $used $w }}
+{{- end }}
+{{- with $row }}{{ $rows = $rows | append (slice .) }}{{ end }}
+{{- with .max }}{{ $rows = first . $rows }}{{ end }}
+{{- range $rows }}{{ partial "shelf.html" (dict "books" . "scale" $scale) }}{{ end }}

@@ -1,0 +1,48 @@
+{{- /*
+  Figures that behave in both themes.
+
+    {{< figure src="arch.svg" caption="How a page reaches a reader." >}}
+    {{< figure src="app.png" dark="app-dark.png" kind="screenshot" url="example.com" caption="…" alt="…" >}}
+    {{< figure src="deploy.mp4" alt="…" caption="…" >}}
+    {{< figure src="sketch.png" backing=true alt="…" >}}
+
+  src / dark  A file in the post's folder (or under assets/). dark is optional:
+              shown instead of src in the dark theme.
+  kind        diagram | screenshot | animation | photo. Guessed from the file:
+              .svg → diagram, .gif .mp4 .webm → animation, else photo.
+  diagram     An SVG placed into the page, so it can use the theme's colours:
+              draw with currentColor, or style="fill: var(--ink)", var(--g2),
+              var(--acc), var(--rule), var(--fig-box), var(--fig-tint).
+  screenshot  Framed, with url shown in the frame. Dimmed a little in the dark
+              theme unless a dark version is given; full brightness on hover.
+  animation   GIF shown as it is. MP4/WebM loops muted with a pause button,
+              and starts paused when the reader prefers reduced motion.
+  backing     For transparent images with dark lines: a paper backing in the
+              dark theme so the lines stay visible.
+*/ -}}
+{{- $p := .Page }}
+{{- $src := .Get "src" }}
+{{- $res := or ($p.Resources.Get $src) (resources.Get $src) }}
+{{- if not $res }}{{ errorf "figure: %q not found beside %s or under assets/ (%s)" $src $p.File.Path .Position }}{{ end }}
+{{- $dark := false }}{{ $hasDark := false }}{{ with .Get "dark" }}{{ $hasDark = true }}{{ $dark = or ($p.Resources.Get .) (resources.Get .) }}{{ if not $dark }}{{ errorf "figure: dark %q not found (%s)" . $.Position }}{{ end }}{{ end }}
+{{- $ext := lower (path.Ext $src) }}
+{{- $kind := .Get "kind" }}
+{{- if not $kind }}{{ $kind = cond (eq $ext ".svg") "diagram" (cond (in (slice ".gif" ".mp4" ".webm") $ext) "animation" "photo") }}{{ end }}
+{{- $alt := .Get "alt" | default (.Get "caption") }}
+{{- $backing := .Get "backing" }}
+<figure class="fig fig-{{ $kind }}{{ if $backing }} backing{{ end }}{{ if $hasDark }} has-dark{{ end }}">
+{{- if eq $kind "screenshot" }}<div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i>{{ with .Get "url" }}<span class="mono">{{ . }}</span>{{ end }}</div>{{ end }}
+{{- if and (eq $kind "diagram") (eq $ext ".svg") (not $hasDark) }}
+<div class="svg" role="img" aria-label="{{ $alt }}">{{ $res.Content | safeHTML }}</div>
+{{- else if in (slice ".mp4" ".webm") $ext }}
+<div class="vid"><video src="{{ $res.RelPermalink }}" autoplay muted loop playsinline preload="metadata" aria-label="{{ $alt }}"></video><button class="mono vid-btn" type="button" data-pause aria-label="{{ T "pause" }}">{{ T "pause" }}</button></div>
+{{- else }}
+<div class="pic">
+{{- partial "fig-img.html" (dict "res" $res "alt" $alt "class" (cond $hasDark "only-light" "")) }}
+{{- if $hasDark }}{{ with $dark }}{{ partial "fig-img.html" (dict "res" . "alt" $alt "class" "only-dark") }}{{ end }}{{ end }}
+{{- if eq $ext ".gif" }}<span class="mono gif-label" aria-hidden="true">GIF</span>{{ end }}
+</div>
+{{- end }}
+{{- if eq $kind "screenshot" }}</div>{{ end }}
+{{- with .Get "caption" }}<figcaption class="mono"><span class="fig-n"></span>{{ . | $p.RenderString }}</figcaption>{{ end }}
+</figure>

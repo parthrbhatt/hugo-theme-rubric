@@ -1,0 +1,7 @@
+{{- /* Labels the script needs (theme toggle, copy button, search), as JSON for the search panel's
+       data-text attribute. The section names are what each section is called on this site. */ -}}
+{{- $keys := slice "darkTheme" "lightTheme" "switchToDark" "switchToLight" "copy" "copied" "pressToCopy" "play" "pause"
+  "searchDo" "searchCopyFeed" "searchCopiedFeed" "allTags" "searchUnavailable" "searchResultOne" "searchResultOther" }}
+{{- $out := dict }}{{ range $keys }}{{ $out = merge $out (dict . (T .)) }}{{ end }}
+{{- $kinds := dict }}{{ range slice "posts" "projects" "books" "tags" "pages" }}{{ $kinds = merge $kinds (dict . (partial "role-label.html" .)) }}{{ end }}
+{{- return (jsonify (merge $out (dict "kinds" $kinds))) -}}

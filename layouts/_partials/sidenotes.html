@@ -1,0 +1,23 @@
+{{- /*
+  Turns Markdown footnotes into sidenotes. Each note is placed right after the
+  number that cites it, so on wide screens it floats into the right margin and
+  on narrow ones it opens in place under that line. No JavaScript.
+  Footnotes stay ordinary Markdown: text[^1] … [^1]: The note.
+*/ -}}
+{{- $html := . }}
+{{- with findRESubmatch `(?s)<div class="footnotes" role="doc-endnotes">.*?<ol>(.*?)</ol>\s*</div>` $html 1 }}
+{{- $list := index (index . 0) 1 }}
+{{- $html = replaceRE `(?s)<div class="footnotes" role="doc-endnotes">.*?</ol>\s*</div>` "" $html }}
+{{- range findRESubmatch `(?s)<li id="fn:([^"]+)">(.*?)</li>` $list }}
+{{- $id := index . 1 }}
+{{- $body := index . 2 }}
+{{- $body = replaceRE `(?:&#160;|\s)*<a href="#fnref[^"]*"[^>]*>.*?</a>` "" $body }}
+{{- $body = replaceRE `(?s)^\s*<p>(.*)</p>\s*$` "$1" $body }}
+{{- $body = replaceRE `</p>\s*<p>` "<br><br>" $body }}
+{{- $body = strings.Replace $body "$" "$$" }}
+{{- $ref := printf `(<sup id="fnref:%s">)<a href="#fn:%s" class="footnote-ref" role="doc-noteref">([^<]+)</a></sup>` (strings.Replace $id "." "\\.") (strings.Replace $id "." "\\.") }}
+{{- $note := printf `<sup class="sn-ref" id="fnref:%s"><a href="#sn:%s" role="doc-noteref">$2</a></sup><span class="sn" id="sn:%s" role="note"><span class="sn-n">$2</span> %s</span>` $id $id $id $body }}
+{{- $html = replaceRE $ref $note $html 1 }}
+{{- end }}
+{{- end }}
+{{- $html | safeHTML -}}

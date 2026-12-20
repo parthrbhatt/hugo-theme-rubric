@@ -1,0 +1,23 @@
+{{- /* A page's social card, 1200×630, drawn when the site is built: the title, then the
+       site's name below it, with the date on posts and projects. Hugo draws text but not shapes, so the
+       rule comes from og/base.png, and the fonts are TTF copies kept in assets/og.
+       A site can add its logo to the card by putting a 48×48 PNG at assets/og/logo.png. */ -}}
+{{- $serif := resources.Get "og/instrument-serif.ttf" }}
+{{- $mono := resources.Get "og/rubric-mono-400.ttf" }}
+{{- $ink := "#151515" }}
+{{- $title := cond .IsHome (site.Params.description | default site.Title) .Title }}
+{{- if eq .Kind "term" }}{{ $title = T "tagged" .Title }}{{ end }}
+{{- $n := strings.RuneCount $title }}
+{{- $size := cond (gt $n 150) 56 (cond (gt $n 100) 68 84) }}
+{{- /* The title is set on a transparent sheet 1040px wide, so it wraps inside the margins. */}}
+{{- $text := (resources.Get "og/text.png").Filter (images.Text $title (dict "font" $serif "size" $size "color" $ink "x" 0 "y" 0 "linespacing" 4)) }}
+{{- $filters := slice (images.Overlay $text 80 72) }}
+{{- $nameX := 80 }}
+{{- with resources.Get "og/logo.png" }}{{ $filters = $filters | append (images.Overlay . 80 530) }}{{ $nameX = 146 }}{{ end }}
+{{- $filters = $filters | append (images.Text site.Title (dict "font" $serif "size" 44 "color" $ink "x" $nameX "y" 528)) }}
+{{- if and .IsPage (in (slice "posts" "projects") (partialCached "role.html" . .Section)) (not .Date.IsZero) }}
+{{- $date := upper (time.Format (T "dateFormat") .Date) }}
+{{- /* The mono font is 0.6em wide per character, so the date can be set flush right. */}}
+{{- $filters = $filters | append (images.Text $date (dict "font" $mono "size" 20 "color" "#55524c" "x" (sub 1120 (mul 12 (strings.RuneCount $date))) "y" 544)) }}
+{{- end }}
+{{- return (resources.Get "og/base.png").Filter $filters }}
