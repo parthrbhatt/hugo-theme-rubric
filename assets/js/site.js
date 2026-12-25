@@ -46,30 +46,6 @@ function tr(key, fallback) { return TEXT[key] || fallback; }
   sync();
 })();
 
-// Page weight: what this page has downloaded, as measured by the browser, shown
-// in the footer (and on the Colophon). Grows as lazy images and media load.
-(function () {
-  var out = document.querySelectorAll("[data-weight]");
-  if (!out.length || !window.performance || !performance.getEntriesByType) return;
-  var seen = {}, total = 0;
-  function show() {
-    var kb = Math.max(1, Math.round(total / 1024));
-    var text = kb >= 1024 ? (kb / 1024).toFixed(1) + " MB" : kb + " KB";
-    out.forEach(function (el) { el.textContent = text; });
-    document.querySelectorAll("[data-weight-line]").forEach(function (el) { el.hidden = false; });
-  }
-  function add(e) {
-    var n = e.encodedBodySize || e.transferSize || 0;
-    if (!n || seen[e.name] >= n) return;
-    total += n - (seen[e.name] || 0); seen[e.name] = n; show();
-  }
-  function all() { performance.getEntriesByType("navigation").forEach(add); performance.getEntriesByType("resource").forEach(add); }
-  if (document.readyState === "complete") all(); else addEventListener("load", all);
-  if (window.PerformanceObserver) try {
-    new PerformanceObserver(function (l) { l.getEntries().forEach(add); }).observe({ type: "resource", buffered: true });
-  } catch (err) {}
-})();
-
 // Copy buttons on code blocks (shown only when the clipboard is available).
 (function () {
   if (!navigator.clipboard) return;

@@ -9,7 +9,7 @@ capitalizeListTitles = false
 [params]
   description = "A quiet, typographic Hugo theme for posts, projects and a bookshelf."
   author = "Your Name"
-  footerNote = "No trackers, no cookies"
+  footerNote = "No cookies, no third-party scripts"
 
 [permalinks]
   posts = "/posts/:contentbasename/"
