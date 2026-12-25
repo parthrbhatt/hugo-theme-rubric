@@ -170,7 +170,7 @@ git commit -am "Use Rubric v0.2.0"
 Releases are made with the Release workflow (Actions → Release → Run
 workflow), which tags the latest commit on `main` and writes the release notes.
 Every page names the theme's version in a `generator` tag. That number is set in
-one extra commit, which only the tag has; on `main` it is always "dev".
+one extra commit, which only the tag has; on `main` it is always "unreleased".
 
 ## Try the example site
 

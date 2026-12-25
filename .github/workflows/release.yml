@@ -68,7 +68,7 @@ jobs:
           NEXT: ${{ steps.version.outputs.next }}
         run: |
           file=layouts/_partials/theme-version.html
-          sed -i "s/return \"dev\"/return \"${NEXT#v}\"/" "$file"
+          sed -i "s/return \"unreleased\"/return \"${NEXT#v}\"/" "$file"
           grep -q "return \"${NEXT#v}\"" "$file"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
