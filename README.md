@@ -1,6 +1,8 @@
 # Rubric
 
-![Rubric](https://raw.githubusercontent.com/parthrbhatt/hugo-theme-rubric/main/images/screenshot.png)
+![A post in Rubric, in the light theme beside the dark theme](https://raw.githubusercontent.com/parthrbhatt/hugo-theme-rubric/main/images/light-and-dark.png)
+
+**See it live at [parthbhatt.dev](https://parthbhatt.dev/).**
 
 A quiet, typographic Hugo theme for personal sites: posts, projects and a
 bookshelf. One ink on paper, a single vermilion accent, and a small mark for
@@ -16,7 +18,6 @@ every page, drawn from the page's own address.
 - The theme sets no cookies and loads no third-party scripts; fonts are self-hosted
 
 Requires Hugo **0.146.0** or later. The standard edition is enough.
-See it in use at [parthbhatt.dev](https://parthbhatt.dev/).
 
 ## Install
 
