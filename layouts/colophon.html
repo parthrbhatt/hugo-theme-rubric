@@ -57,7 +57,6 @@
 <h2 class="mono">{{ .Params.bodyTitle | default (T "colophonNotes") }}</h2>
 <div class="cbody prose-c">
 {{ .Content }}
-<p data-weight-line hidden>{{ T "pageWeighs" `<span data-weight></span>` | safeHTML }}</p>
 </div>
 </section>
 
@@ -68,7 +67,6 @@
 <div><span class="mono">{{ T "version" }}</span><span class="v">{{ substr . 0 7 }}</span></div>
 {{- end }}
 <div><span class="mono">{{ T "built" }}</span><span class="d">{{ time.Format (T "dateFormat") now }}</span></div>
-<div data-weight-line hidden><span class="mono">{{ T "thisPage" }}</span><span class="d" data-weight>…</span></div>
 </div>
 </section>
 </article>
