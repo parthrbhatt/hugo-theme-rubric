@@ -17,6 +17,8 @@ every page, drawn from the page's own address.
 - A social card (preview image) for every page, drawn at build time
 - The theme sets no cookies and loads no third-party scripts; fonts are self-hosted
 
+![The books page in Rubric, in the light theme beside the dark theme](https://raw.githubusercontent.com/parthrbhatt/hugo-theme-rubric/main/images/books-light-and-dark.png)
+
 Requires Hugo **0.146.0** or later. The standard edition is enough.
 
 ## Install
