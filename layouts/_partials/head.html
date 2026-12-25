@@ -3,7 +3,13 @@
 {{- $title := cond .IsHome site.Title (printf "%s · %s" .Title site.Title) }}
 <title>{{ $title }}</title>
 <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
+{{- if partial "book-stub.html" . }}
+<link rel="canonical" href="{{ .CurrentSection.Permalink }}">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url={{ partial "book-url.html" . }}">
+{{- else }}
 <link rel="canonical" href="{{ .Permalink }}">
+{{- end }}
 {{ partial "og.html" . }}
 {{- /* The theme and its version. "content" comes first because Hugo leaves out its own generator
        tag, on the home page, if it finds one that starts with name="generator". */}}

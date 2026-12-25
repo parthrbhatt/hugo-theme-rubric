@@ -7,6 +7,8 @@
 <span hidden data-pagefind-meta="title[data-v]" data-v="{{ .Title }}"></span>
 
 {{- if eq $role "books" }}
+{{- /* go: where a click leads, from the site root, when it isn't this page. */}}
+{{- if partial "book-stub.html" . }}<span hidden data-pagefind-meta="go[data-v]" data-v="{{ strings.TrimPrefix (relURL "") (partial "book-url.html" .) }}"></span>{{ end }}
 <span hidden data-pagefind-meta="spine[data-v]" data-v="{{ partial "book-color.html" . }}"></span>
 {{- $when := cond (eq .Params.status "reading") (T "readingNowLower") (cond .Date.IsZero (T "finishedNoDateLower") (T "finishedLower" (time.Format (T "monthFormat") .Date))) }}
 <span hidden data-pagefind-meta="sub[data-v]" data-v="{{ with .Params.author }}{{ . }} · {{ end }}{{ $when }}"></span>

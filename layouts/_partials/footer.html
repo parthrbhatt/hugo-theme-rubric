@@ -1,7 +1,8 @@
 <footer class="site-foot">
-{{- /* Three short lines: who the site belongs to; this build's version, when HUGO_GIT_SHA is set, and
-       the credit, unless params.themeCredit is false; then params.footerNote (a line about the
-       site, such as "No cookies, no third-party scripts").
+{{- /* Up to three short lines, to match the three links on the right: who the site belongs to; this
+       build's version, when HUGO_GIT_SHA is set, and the credit, unless params.themeCredit is false;
+       then params.footerNote (a line about the site, such as "No cookies, no third-party scripts").
+       With no note, the version and the credit get a line each.
        The credit isn't in i18n, so it reads the same, and can be searched for, in any language. */}}
 <div class="mono foot-meta">
 <span>© {{ now.Year }} {{ site.Params.author | default site.Title }}</span>
@@ -10,7 +11,8 @@
 {{- if or $sha $credit }}
 <span>
 {{- with $sha }}{{ T "version" }} <span class="sha">{{ substr . 0 7 }}</span>{{ end }}
-{{- if and $sha $credit }} · {{ end }}
+{{- if and $sha $credit }}{{ if site.Params.footerNote }} · {{ else }}</span>
+<span>{{ end }}{{ end }}
 {{- if $credit }}<a href="https://gohugo.io/" rel="nofollow">Hugo</a> &amp; <a href="https://github.com/parthrbhatt/hugo-theme-rubric" rel="nofollow">Rubric</a>{{ end -}}
 </span>
 {{- end }}

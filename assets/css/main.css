@@ -111,6 +111,9 @@ button { font: inherit; color: inherit; }
 .foot-meta a { color: var(--g2); }
 .foot-meta .sha, .stats .v { text-transform: none; }
 .foot-links { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; color: var(--g2); }
+/* Links are underlined, so they stand apart from the plain lines; the theme button has its icon. */
+.site-foot a { text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.site-foot a:hover { text-decoration-color: var(--acc); }
 .theme-toggle { padding: 0; border: 0; background: none; color: var(--g2); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
 /* A circle, half filled; it turns over (half a spin) when the theme changes. */
 .theme-toggle .dot { flex: none; width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%; border: 1px solid currentColor; background: linear-gradient(90deg, transparent 50%, currentColor 50%); transition: transform .6s cubic-bezier(.3, .7, .2, 1); }
@@ -362,6 +365,9 @@ a.spine:hover, a.spine:focus-visible, .spine.reading { transform: translateY(-10
 .spine-tag { position: absolute; top: -30px; left: 50%; transform: translateX(-50%); background: var(--tag-bg); color: var(--tag-fg); padding: 2px 6px; font-size: 10px; white-space: nowrap; }
 .shelves .cap { margin: 16px 0 0; color: var(--g3); font-size: 11px; }
 .bk { display: grid; grid-template-columns: 24px minmax(0, 1fr) 220px 120px 80px; gap: 20px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+/* A book reached by its link: brought to mid-page and lit for a moment. */
+.bk:target { scroll-margin-top: 38vh; --lit: color-mix(in srgb, var(--acc) 16%, transparent); animation: lit 2.6s ease-out; }
+@keyframes lit { 0%, 45% { background: var(--lit); box-shadow: -12px 0 var(--lit), 12px 0 var(--lit); } }
 .bk .sw { display: block; width: 14px; height: 22px; background: var(--bg); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08); }
 .bk .t { font: 400 26px/1.15 var(--disp); }
 .bk .au { color: var(--g2); font-size: 16px; }
@@ -559,4 +565,5 @@ a.spine:hover, a.spine:focus-visible, .spine.reading { transform: translateY(-10
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  .bk:target { background: var(--lit); }
 }

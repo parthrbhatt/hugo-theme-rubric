@@ -1,6 +1,7 @@
 {{ define "main" }}
 {{- $role := partialCached "role.html" . .Section }}
-{{- $dated := and (not .Date.IsZero) (ne $role "") }}
+{{- /* Posts and projects with a date, and all books, get the line and mark at the top. */}}
+{{- $dated := or (eq $role "books") (and (not .Date.IsZero) (ne $role "")) }}
 {{- $toc := and (ne .Params.toc false) (ge (len (findRE `<h2` .Content)) 2) }}
 <article class="post{{ if not $toc }} no-toc{{ end }}"{{ if ne .Params.search false }} data-pagefind-body{{ end }}>
 {{ partial "search-meta.html" . }}

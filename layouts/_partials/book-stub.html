@@ -1,0 +1,2 @@
+{{- /* True for a book with no notes. Its page is kept for search to find, but leads to the books page. */ -}}
+{{- return (and .IsPage (eq (partialCached "role.html" . .Section) "books") (not (strings.TrimSpace .Plain))) -}}

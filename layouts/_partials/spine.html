@@ -23,5 +23,5 @@
 {{- if $has -}}
 <a class="{{ $cls }}" href="{{ $p.RelPermalink }}" style="{{ $style }}" title="{{ $label }}">{{ $inner }}</a>
 {{- else -}}
-<span class="{{ $cls }}" style="{{ $style }}" title="{{ $label }}">{{ $inner }}</span>
+<span{{ if $reading }} id="{{ partial "book-id.html" $p }}"{{ end }} class="{{ $cls }}" style="{{ $style }}" title="{{ $label }}">{{ $inner }}</span>
 {{- end -}}

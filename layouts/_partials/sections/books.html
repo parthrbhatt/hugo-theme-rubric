@@ -24,7 +24,7 @@
 {{- range .books }}
 {{- $has := gt (len (strings.TrimSpace .Plain)) 0 }}
 {{- $cells := partial "book-row.html" . }}
-{{- if $has }}<a class="row bk" href="{{ .RelPermalink }}">{{ $cells }}</a>{{ else }}<div class="row bk">{{ $cells }}</div>{{ end }}
+{{- if $has }}<a class="row bk" href="{{ .RelPermalink }}">{{ $cells }}</a>{{ else }}<div class="row bk" id="{{ partial "book-id.html" . }}">{{ $cells }}</div>{{ end }}
 {{- end }}
 </section>
 {{- end }}
