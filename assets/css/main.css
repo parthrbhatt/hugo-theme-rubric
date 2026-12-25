@@ -354,8 +354,9 @@ button { font: inherit; color: inherit; }
 .shelf > div { display: flex; align-items: flex-end; gap: 5px; width: max-content; box-sizing: border-box; padding: 0 24px; border-bottom: var(--sb, 8px) solid var(--shelf); }
 .shelves .shelf + .shelf { margin-top: 24px; }
 .shelves { margin-top: 24px; }
-.spine { position: relative; flex: none; width: var(--w); height: var(--h); background: var(--bg); color: var(--fg); display: flex; justify-content: center; padding: 14px 0 12px; box-sizing: border-box; transition: transform .25s cubic-bezier(.2, .7, .3, 1); }
-.spine-t { writing-mode: vertical-rl; transform: rotate(180deg); font: 400 var(--fs, 17px)/1 var(--disp); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-height: 100%; }
+.spine { position: relative; flex: none; width: var(--w); min-height: var(--h); background: var(--bg); color: var(--fg); display: flex; flex-direction: column-reverse; justify-content: space-between; align-items: center; gap: 14px; padding: 14px 0 12px; box-sizing: border-box; transition: transform .25s cubic-bezier(.2, .7, .3, 1); }
+.spine-t, .spine-a { writing-mode: vertical-rl; text-orientation: sideways; transform: rotate(180deg); font: 400 var(--fs, 17px)/1 var(--disp); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-height: calc(var(--fs, 17px) * 20); }
+.spine-a { font-size: calc(var(--fs, 17px) * .74); letter-spacing: .02em; opacity: .8; max-height: calc(var(--fs, 17px) * 8); }
 .spine.light { box-shadow: inset 0 0 0 1px var(--rule); }
 a.spine:hover, a.spine:focus-visible, .spine.reading { transform: translateY(-10px); }
 .spine-tag { position: absolute; top: -30px; left: 50%; transform: translateX(-50%); background: var(--tag-bg); color: var(--tag-fg); padding: 2px 6px; font-size: 10px; white-space: nowrap; }

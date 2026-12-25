@@ -1,18 +1,27 @@
 {{- /* The books section. (The section page.) Book front matter: author, status ("reading" or "finished"), rating (1–5),
-       date (when finished, or started while reading), color = "#1f3a2e", pages = 320.
+       date (when finished, or started while reading; leave it out if you don't remember), color = "#1f3a2e", pages = 320,
+       year = 1979 (year it came out; orders books with no date).
        Anything in the body becomes the book's notes. */}}
-{{- $books := sort .Pages "Date" "asc" }}
+{{- /* On the shelves: books with no date by author, then the dated ones, newest last. */}}
+{{- $zero := time.AsTime "0001-01-02" }}
+{{- $books := slice }}{{ range partial "books-by-author.html" (where .Pages "Date" "lt" $zero) }}{{ $books = $books | append . }}{{ end }}{{ range (where .Pages "Date" "gt" $zero).ByDate }}{{ $books = $books | append . }}{{ end }}
 {{ partial "pagehead.html" (dict "title" .Title "count" (len $books) "sub" .Description) }}
 {{- with $books }}
-<div class="shelves">
+<div class="shelves"{{ if not (where $.Pages "Date" "gt" $zero) }} data-by-author{{ end }}>
 {{ partial "shelves.html" (dict "books" . "scale" 1.15 "width" 1040) }}
-<p class="mono cap">{{ T "shelfHint" }}</p>
+{{- $notes := false }}{{ range . }}{{ if gt (len (strings.TrimSpace .Plain)) 0 }}{{ $notes = true }}{{ end }}{{ end }}
+<p class="mono cap">{{ if $notes }}{{ T "shelfHint" }}{{ else }}{{ T "shelfHintNoNotes" }}{{ end }}</p>
 </div>
-{{- $done := where . "Params.status" "!=" "reading" }}
-{{- range ($done.GroupByDate "2006").Reverse }}
+{{- $done := where $.Pages "Params.status" "!=" "reading" }}
+{{- /* One group a year, newest first, then the books with no date, by author. */}}
+{{- $dated := where $done "Date" "gt" $zero }}{{ $undated := where $done "Date" "lt" $zero }}
+{{- $groups := slice }}
+{{- range $dated.GroupByDate "2006" }}{{ $groups = $groups | append (dict "h" (T "readIn" .Key) "books" .Pages.ByDate.Reverse) }}{{ end }}
+{{- with $undated }}{{ $groups = $groups | append (dict "h" (T (cond (gt (len $dated) 0) "alsoRead" "read")) "books" (partial "books-by-author.html" .)) }}{{ end }}
+{{- range $groups }}
 <section class="block">
-<div class="block-head"><h2 class="mono">{{ T "readIn" .Key }}</h2><span class="mono meta">{{ len .Pages }}</span></div>
-{{- range .Pages.ByDate.Reverse }}
+<div class="block-head"><h2 class="mono">{{ .h }}</h2><span class="mono meta">{{ len .books }}</span></div>
+{{- range .books }}
 {{- $has := gt (len (strings.TrimSpace .Plain)) 0 }}
 {{- $cells := partial "book-row.html" . }}
 {{- if $has }}<a class="row bk" href="{{ .RelPermalink }}">{{ $cells }}</a>{{ else }}<div class="row bk">{{ $cells }}</div>{{ end }}
