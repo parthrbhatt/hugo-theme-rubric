@@ -5,6 +5,9 @@
 <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
 <link rel="canonical" href="{{ .Permalink }}">
 {{ partial "og.html" . }}
+{{- /* The theme and its version. "content" comes first because Hugo leaves out its own generator
+       tag, on the home page, if it finds one that starts with name="generator". */}}
+<meta content="Rubric {{ partial "theme-version.html" . }}" name="generator">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">

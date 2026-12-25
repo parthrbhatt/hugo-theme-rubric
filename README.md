@@ -1,6 +1,6 @@
 # Rubric
 
-![Rubric](images/screenshot.png)
+![Rubric](https://raw.githubusercontent.com/parthrbhatt/hugo-theme-rubric/main/images/screenshot.png)
 
 A quiet, typographic Hugo theme for personal sites: posts, projects and a
 bookshelf. One ink on paper, a single vermilion accent, and a small mark for
@@ -169,6 +169,8 @@ git commit -am "Use Rubric v0.2.0"
 
 Releases are made with the Release workflow (Actions → Release → Run
 workflow), which tags the latest commit on `main` and writes the release notes.
+Every page names the theme's version in a `generator` tag. That number is set in
+one extra commit, which only the tag has; on `main` it is always "dev".
 
 ## Try the example site
 

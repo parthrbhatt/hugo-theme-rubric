@@ -2,6 +2,7 @@
 title = "Colophon"
 description = "How this site is made."
 layout = "colophon"
+bodyTitle = "Privacy"   # the heading above this page's text
 
 [[params.built]]
   k = "Written in"
