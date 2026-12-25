@@ -145,9 +145,10 @@ function tr(key, fallback) { return TEXT[key] || fallback; }
   if (location.hash) fromHash();
 })();
 
-// Shelves that scroll sideways (phones) open at the newest end, where the current book is.
+// Shelves that scroll sideways (phones) open at the newest end, where the current book is,
+// unless the books have no dates and stand by author.
 document.querySelectorAll(".shelf").forEach(function (s) {
-  if (s.scrollWidth > s.clientWidth) s.scrollLeft = s.scrollWidth;
+  if (s.scrollWidth > s.clientWidth && !s.closest("[data-by-author]")) s.scrollLeft = s.scrollWidth;
 });
 
 // Search: a panel over the page, fed by the Pagefind index in /pagefind/.

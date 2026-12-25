@@ -8,7 +8,7 @@
 <div class="ph-main">
 {{- if $dated }}
 <p class="mono kicker" data-pagefind-ignore>{{ partial "mark-slot.html" (dict "page" . "size" 40 "class" "show-s") }}<span>
-{{- if eq $role "books" }}{{ if eq .Params.status "reading" }}{{ T "readingNow" }}{{ else }}{{ T "finished" (time.Format (T "monthFormat") .Date) }}{{ end }}{{ with .Params.rating }} · {{ partial "stars.html" . }}{{ end }}
+{{- if eq $role "books" }}{{ if eq .Params.status "reading" }}{{ T "readingNow" }}{{ else }}{{ if .Date.IsZero }}{{ T "finishedNoDate" }}{{ else }}{{ T "finished" (time.Format (T "monthFormat") .Date) }}{{ end }}{{ end }}{{ with .Params.rating }} · {{ partial "stars.html" . }}{{ end }}
 {{- else }}{{ time.Format (T "dateFormat") .Date }} · {{ T "minRead" .ReadingTime }}{{ end }}</span></p>
 {{- end }}
 <h1 class="display" data-pagefind-ignore>{{ .Title }}</h1>

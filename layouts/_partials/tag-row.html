@@ -8,7 +8,7 @@
 <div>
 <h3 class="t"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
 {{- if eq $role "books" }}
-<p class="d">{{ with .Params.author }}{{ . }} · {{ end }}{{ if eq .Params.status "reading" }}{{ T "readingNowLower" }}{{ else }}{{ T "finishedLower" (time.Format (T "monthFormat") .Date) }}{{ end }}</p>
+<p class="d">{{ with .Params.author }}{{ . }} · {{ end }}{{ if eq .Params.status "reading" }}{{ T "readingNowLower" }}{{ else }}{{ if .Date.IsZero }}{{ T "finishedNoDateLower" }}{{ else }}{{ T "finishedLower" (time.Format (T "monthFormat") .Date) }}{{ end }}{{ end }}</p>
 {{- else }}{{ with .Description }}<p class="d">{{ . }}</p>{{ end }}{{ end }}
 {{ partial "tags.html" . }}
 </div>

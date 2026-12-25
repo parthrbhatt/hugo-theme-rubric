@@ -69,7 +69,7 @@ The theme knows three kinds of section. Any of them can be left out.
 |---|---|
 | `content/posts/` | `title`, `date`, `description`, `tags`; `toc = false` hides the contents list; `mark = "/posts/old-address/"` keeps a mark after a move |
 | `content/projects/` | as posts, plus `status` (`active`, `paused`, `done`), `stack = ["Go"]`, `since = "2025"`, `source` (URL), `writeup` (URL) |
-| `content/books/` | `title`, `date` (finished), `author`, `status = "reading"` for the current book, `rating` (1–5), `pages`, `color` (spine colour) |
+| `content/books/` | `title`, `date` (finished), `author`, `status = "reading"` for the current book, `rating` (1–5), `pages`, `color` (spine colour), `year` (when it came out; orders books with no date), `featured = true` (home page shelf). `date` is optional |
 
 Any page: `search = false` keeps it out of search. Other sections get a plain
 list, newest first.

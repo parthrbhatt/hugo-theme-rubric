@@ -1,0 +1,9 @@
+{{- /* Books in the order of a real shelf: author's surname (the last word of author), then the year
+       published (front matter year = 1979), then title. */ -}}
+{{- $keyed := slice }}
+{{- range . }}
+{{- $a := lower (.Params.author | default "") }}{{ $s := "" }}{{ with split $a " " }}{{ $s = index (last 1 .) 0 }}{{ end }}
+{{- $keyed = $keyed | append (dict "key" (printf "%s|%s|%04d|%s" $s $a (int (.Params.year | default 9999)) (lower .Title)) "page" .) }}
+{{- end }}
+{{- $out := slice }}{{ range sort $keyed "key" }}{{ $out = $out | append .page }}{{ end }}
+{{- return $out -}}

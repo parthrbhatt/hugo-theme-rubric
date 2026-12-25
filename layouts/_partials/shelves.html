@@ -4,9 +4,9 @@
 {{- $rows := slice }}{{ $row := slice }}{{ $used := 0.0 }}
 {{- range .books }}
 {{- $w := add (mul $scale (partial "spine-width.html" .)) 6 }}
-{{- if and (gt (len $row) 0) (gt (add $used $w) $budget) }}{{ $rows = $rows | append (slice $row) }}{{ $row = slice }}{{ $used = 0.0 }}{{ end }}
+{{- if and (gt (len $row) 0) (gt (add $used $w) $budget) }}{{ $rows = $rows | append (dict "books" $row) }}{{ $row = slice }}{{ $used = 0.0 }}{{ end }}
 {{- $row = $row | append . }}{{ $used = add $used $w }}
 {{- end }}
-{{- with $row }}{{ $rows = $rows | append (slice .) }}{{ end }}
+{{- with $row }}{{ $rows = $rows | append (dict "books" .) }}{{ end }}
 {{- with .max }}{{ $rows = first . $rows }}{{ end }}
-{{- range $rows }}{{ partial "shelf.html" (dict "books" . "scale" $scale) }}{{ end }}
+{{- range $rows }}{{ partial "shelf.html" (dict "books" .books "scale" $scale) }}{{ end }}

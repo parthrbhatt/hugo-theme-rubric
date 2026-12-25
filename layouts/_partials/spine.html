@@ -1,13 +1,14 @@
 {{- /*
   A book as a spine. Front matter: color = "#1f3a2e" (spine colour), pages = 320
-  (sets the width). Height varies a little per book, from its title.
+  (sets the width). Height varies a little per book, from its title, and
+  grows when the title and author need more room.
   (dict "page" . "scale" 1.0 "lift" true)
 */ -}}
 {{- $p := .page }}{{ $scale := .scale | default 1.0 }}
 {{- $h := sha256 $p.Title }}
 {{- $bg := partial "book-color.html" $p }}
 {{- $w := math.Round (mul $scale (partial "spine-width.html" $p)) }}
-{{- $ht := math.Round (mul $scale (add 226 (mod (int (printf "0x%s" (substr $h 4 2))) 59))) }}
+{{- $ht := math.Round (mul $scale (add 266 (mod (int (printf "0x%s" (substr $h 4 2))) 59))) }}
 {{- /* Light spines get dark lettering. */}}
 {{- $hex := strings.TrimPrefix "#" $bg }}
 {{- $lum := 0.0 }}{{ if eq (len $hex) 6 }}{{ $lum = add (mul 0.299 (int (printf "0x%s" (substr $hex 0 2)))) (mul 0.587 (int (printf "0x%s" (substr $hex 2 2)))) (mul 0.114 (int (printf "0x%s" (substr $hex 4 2)))) }}{{ end }}
@@ -18,6 +19,7 @@
 {{- $style := printf "--w: %vpx; --h: %vpx; --bg: %s; --fg: %s; --fs: %vpx" $w $ht $bg (cond $light "#151515" "#f4f2ec") (math.Round (mul 17 $scale)) | safeCSS }}
 {{- $label := printf "%s%s" $p.Title (cond (isset $p.Params "author") (printf " — %s" ($p.Params.author | default "")) "") }}
 {{- $inner := printf "%s<span class=\"spine-t\">%s</span>" (cond $reading "<span class=\"mono spine-tag\">Reading</span>" "") (htmlEscape $p.Title) | safeHTML }}
+{{- with $p.Params.author }}{{ $inner = printf "%s<span class=\"spine-a\">%s</span>" $inner (htmlEscape .) | safeHTML }}{{ end }}
 {{- if $has -}}
 <a class="{{ $cls }}" href="{{ $p.RelPermalink }}" style="{{ $style }}" title="{{ $label }}">{{ $inner }}</a>
 {{- else -}}

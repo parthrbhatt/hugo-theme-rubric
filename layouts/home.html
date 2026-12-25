@@ -36,10 +36,17 @@
 {{- with $books }}
 <section class="block">
 <div class="block-head"><h2 class="mono">{{ T "onTheShelf" }}</h2>{{ with partial "role-section.html" "books" }}<a class="mono ln" href="{{ .RelPermalink }}">{{ T "allBooks" }}</a>{{ end }}</div>
-{{- /* The newest books that fit on one shelf, oldest on the left. */}}
+{{- /* Books marked featured = true, in a new order on each visit; if there are none, the newest, oldest on the left.
+       Either way, as many as fit on one shelf. */}}
+{{- $featured := where . "Params.featured" true }}
 {{- $fit := slice }}{{ $used := 0.0 }}
-{{- range sort . "Date" "desc" }}{{ $w := add (partial "spine-width.html" .) 5 }}{{ if le (add $used $w) 1060 }}{{ $fit = $fit | append . }}{{ $used = add $used $w }}{{ else }}{{ break }}{{ end }}{{ end }}
+{{- range cond (gt (len $featured) 0) $featured.ByTitle (sort . "Date" "desc") }}{{ $w := add (partial "spine-width.html" .) 5 }}{{ if le (add $used $w) 1060 }}{{ $fit = $fit | append . }}{{ $used = add $used $w }}{{ else }}{{ break }}{{ end }}{{ end }}
+{{- if $featured }}
+{{ partial "shelf.html" (dict "books" $fit "scale" 1.0) }}
+<script>(function(){var d=document.currentScript.previousElementSibling.firstElementChild;for(var i=d.children.length;i;i--)d.appendChild(d.children[Math.floor(Math.random()*i)])})()</script>
+{{- else }}
 {{ partial "shelf.html" (dict "books" (sort $fit "Date" "asc") "scale" 1.0) }}
+{{- end }}
 </section>
 {{- end }}
 {{- partial "search-icons.html" . }}
