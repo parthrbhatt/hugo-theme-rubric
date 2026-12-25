@@ -14,5 +14,6 @@ layout = "colophon"
   v = "Pagefind: a static index, loaded only when you search"
 +++
 
-No analytics, no trackers, no cookies. The one thing kept in your browser is
-the theme you pick, so the next page opens the same way.
+This site sets no cookies and loads no third-party scripts. If you switch
+between light and dark, that choice is saved in your browser and isn't sent to
+the server.

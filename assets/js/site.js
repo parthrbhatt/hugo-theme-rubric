@@ -46,28 +46,50 @@ function tr(key, fallback) { return TEXT[key] || fallback; }
   sync();
 })();
 
-// Page weight: what this page has downloaded, as measured by the browser, shown
-// in the footer (and on the Colophon). Grows as lazy images and media load.
+// Page weight: about what this page downloads, shown in the footer (and on the
+// Colophon). Grows as lazy images and media load. Browsers can report no size for
+// a file they already have saved, so the theme's own files fall back to the sizes
+// in the footer's data-sizes. If an image has no size, the weight isn't shown.
 (function () {
   var out = document.querySelectorAll("[data-weight]");
   if (!out.length || !window.performance || !performance.getEntriesByType) return;
-  var seen = {}, total = 0;
+  var seen = {}, known = {}, files = [], unsized = {};
+  function abs(u) { return new URL(u, location.href).href; }
+  try { files = JSON.parse(document.querySelector("[data-sizes]").dataset.sizes); } catch (err) {}
+  files.forEach(function (f) { f.u = abs(f.u); known[f.u] = f.n; });
   function show() {
+    var total = 0, hide = Object.keys(unsized).length > 0;
+    for (var u in seen) total += seen[u];
     var kb = Math.max(1, Math.round(total / 1024));
     var text = kb >= 1024 ? (kb / 1024).toFixed(1) + " MB" : kb + " KB";
     out.forEach(function (el) { el.textContent = text; });
-    document.querySelectorAll("[data-weight-line]").forEach(function (el) { el.hidden = false; });
+    document.querySelectorAll("[data-weight-line]").forEach(function (el) { el.hidden = hide; });
   }
   function add(e) {
-    var n = e.encodedBodySize || e.transferSize || 0;
-    if (!n || seen[e.name] >= n) return;
-    total += n - (seen[e.name] || 0); seen[e.name] = n; show();
+    var n = e.encodedBodySize || e.transferSize || known[e.name] || 0;
+    if (n) { seen[e.name] = Math.max(n, seen[e.name] || 0); delete unsized[e.name]; }
+    else if (/^(img|image|css)$/.test(e.initiatorType) && !seen[e.name]) unsized[e.name] = 1;
   }
-  function all() { performance.getEntriesByType("navigation").forEach(add); performance.getEntriesByType("resource").forEach(add); }
+  // Files this page uses that the browser didn't list at all.
+  function fill() {
+    var used = {};
+    if (document.fonts) document.fonts.forEach(function (f) {
+      if (f.status === "loaded") used[(f.family.replace(/["']/g, "") + "/" + f.style + "/" + f.weight.replace("normal", "400")).toLowerCase()] = 1;
+    });
+    files.forEach(function (f) { if (!seen[f.u] && (!f.f || used[f.f.toLowerCase()])) seen[f.u] = f.n; });
+  }
+  function all() {
+    // The page itself: with no size reported, about what its HTML compresses to.
+    var nav = performance.getEntriesByType("navigation")[0];
+    seen[abs("")] = (nav && (nav.encodedBodySize || nav.transferSize)) || Math.round(document.documentElement.outerHTML.length / 4);
+    performance.getEntriesByType("resource").forEach(add);
+    fill(); show();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fill(); show(); });
+    if (window.PerformanceObserver) try {
+      new PerformanceObserver(function (l) { l.getEntries().forEach(add); fill(); show(); }).observe({ type: "resource" });
+    } catch (err) {}
+  }
   if (document.readyState === "complete") all(); else addEventListener("load", all);
-  if (window.PerformanceObserver) try {
-    new PerformanceObserver(function (l) { l.getEntries().forEach(add); }).observe({ type: "resource", buffered: true });
-  } catch (err) {}
 })();
 
 // Copy buttons on code blocks (shown only when the clipboard is available).

@@ -13,7 +13,7 @@ every page, drawn from the page's own address.
 - Search (Pagefind), opened with ⌘K / Ctrl K or `/`
 - Light and dark themes, following the system until a reader picks one
 - A social card (preview image) for every page, drawn at build time
-- No trackers, no cookies, no third-party requests; fonts are self-hosted
+- The theme sets no cookies and loads no third-party scripts; fonts are self-hosted
 
 Requires Hugo **0.146.0** or later. The standard edition is enough.
 See it in use at [parthbhatt.dev](https://parthbhatt.dev/).
@@ -41,7 +41,9 @@ capitalizeListTitles = false   # keep tags as written (otherwise "go" shows as "
   description = "One line about the site."   # home page, meta description, home social card
   author = "Your Name"                       # footer "©" line, About page heading
   email = ""                                 # adds an Email link to the footer
-  footerNote = "No trackers, no cookies"     # optional line in the footer
+  footerNote = ""                            # optional line in the footer, such as
+                                             # "No cookies, no third-party scripts"
+  themeCredit = true                         # "Hugo & Rubric" in the footer; false hides it
 ```
 
 With no `menus.main`, the header links the posts, projects and books sections
@@ -145,7 +147,7 @@ isn't available.
 
 Set `HUGO_GIT_SHA` when building and the footer and Colophon show the short
 commit, for example `HUGO_GIT_SHA=$(git rev-parse HEAD) hugo --minify`.
-Without it they show "dev".
+Without it they leave the version out.
 
 ## Fonts
 

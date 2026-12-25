@@ -64,9 +64,11 @@
 <section class="cblock" data-pagefind-ignore>
 <h2 class="mono">{{ T "thisBuild" }}</h2>
 <div class="cbody stats">
-<div><span class="mono">{{ T "version" }}</span>{{ with $sha }}<span class="v">{{ substr . 0 7 }}</span>{{ else }}<span class="v">{{ T "versionDev" }}</span>{{ end }}</div>
+{{- with $sha }}
+<div><span class="mono">{{ T "version" }}</span><span class="v">{{ substr . 0 7 }}</span></div>
+{{- end }}
 <div><span class="mono">{{ T "built" }}</span><span class="d">{{ time.Format (T "dateFormat") now }}</span></div>
-<div><span class="mono">{{ T "thisPage" }}</span><span class="d" data-weight>…</span></div>
+<div data-weight-line hidden><span class="mono">{{ T "thisPage" }}</span><span class="d" data-weight>…</span></div>
 </div>
 </section>
 </article>

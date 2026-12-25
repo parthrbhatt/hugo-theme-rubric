@@ -1,12 +1,18 @@
-<footer class="site-foot">
-{{- /* Three short lines: who the site belongs to, this build's version, then params.footerNote
-       (a line about the site, such as "No trackers, no cookies") and the page's weight. */}}
+<footer class="site-foot" data-sizes="{{ partial "file-sizes.html" . }}">
+{{- /* Three short lines: who the site belongs to; this build's version, when HUGO_GIT_SHA is set, and
+       the credit, unless params.themeCredit is false; then params.footerNote (a line about the
+       site, such as "No cookies, no third-party scripts") and the page's weight.
+       The credit isn't in i18n, so it reads the same, and can be searched for, in any language. */}}
 <div class="mono foot-meta">
 <span>© {{ now.Year }} {{ site.Params.author | default site.Title }}</span>
-{{- with getenv "HUGO_GIT_SHA" }}{{ $short := substr . 0 7 }}
-<span>{{ T "version" }} <span class="sha">{{ $short }}</span></span>
-{{- else }}
-<span>{{ T "version" }} {{ T "versionDev" }}</span>
+{{- $sha := getenv "HUGO_GIT_SHA" }}
+{{- $credit := ne site.Params.themeCredit false }}
+{{- if or $sha $credit }}
+<span>
+{{- with $sha }}{{ T "version" }} <span class="sha">{{ substr . 0 7 }}</span>{{ end }}
+{{- if and $sha $credit }} · {{ end }}
+{{- if $credit }}<a href="https://gohugo.io/" rel="nofollow">Hugo</a> &amp; <a href="https://github.com/parthrbhatt/hugo-theme-rubric" rel="nofollow">Rubric</a>{{ end -}}
+</span>
 {{- end }}
 {{- with site.Params.footerNote }}
 <span>{{ . }}<span data-weight-line hidden>, <span data-weight title="{{ T "weightTitle" }}"></span></span></span>

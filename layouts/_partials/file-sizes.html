@@ -1,0 +1,19 @@
+{{- /* The size in bytes of each file every page can load, as JSON, for the page weight in
+       site.js: some browsers report no size for a file they already have saved.
+       Fonts have their size on disk, so update this list if a file in static/fonts changes.
+       "f" is the @font-face a font belongs to, for those only some pages load; head.html
+       preloads the other two on every page. The CSS and JS are measured
+       here, then scaled to about what they come to compressed: a quarter and three eighths. */}}
+{{- $files := slice
+  (dict "u" ("fonts/instrument-serif.woff2" | relURL) "n" 21032)
+  (dict "u" ("fonts/instrument-serif-italic.woff2" | relURL) "n" 22128 "f" "Instrument Serif/italic/400")
+  (dict "u" ("fonts/rubric-serif.woff2" | relURL) "n" 32360)
+  (dict "u" ("fonts/rubric-serif-italic.woff2" | relURL) "n" 19216 "f" "Rubric Serif/italic/400")
+  (dict "u" ("fonts/rubric-mono-400.woff2" | relURL) "n" 14616 "f" "Rubric Mono/normal/400")
+  (dict "u" ("fonts/rubric-mono-500.woff2" | relURL) "n" 14872 "f" "Rubric Mono/normal/500")
+}}
+{{- $css := resources.Get "css/main.css" | minify | fingerprint }}
+{{- $js := resources.Get "js/site.js" | minify | fingerprint }}
+{{- $files = $files | append (dict "u" $css.RelPermalink "n" (div (len $css.Content) 4)) }}
+{{- $files = $files | append (dict "u" $js.RelPermalink "n" (div (mul (len $js.Content) 3) 8)) }}
+{{- return ($files | jsonify) }}
