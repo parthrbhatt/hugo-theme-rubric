@@ -61,11 +61,13 @@ jobs:
           esac
           echo "Last release: $last. Next: $next."
           echo "next=$next" >> "$GITHUB_OUTPUT"
+          echo "last=$last" >> "$GITHUB_OUTPUT"
 
       - name: Tag and publish the release
         env:
           GH_TOKEN: ${{ github.token }}
           NEXT: ${{ steps.version.outputs.next }}
+          LAST: ${{ steps.version.outputs.last }}
         run: |
           file=layouts/_partials/theme-version.html
           sed -i "s/return \"unreleased\"/return \"${NEXT#v}\"/" "$file"
@@ -75,8 +77,11 @@ jobs:
           git commit -m "Release $NEXT" "$file"
           git tag "$NEXT"
           git push origin "refs/tags/$NEXT"
+          # Name the last release for the notes: its tag isn't on main, so GitHub would miss it.
+          notes=(--generate-notes)
+          if [[ "$LAST" != v0.0.0 ]]; then notes+=(--notes-start-tag "$LAST"); fi
           # If the release can't be published, take the tag back so the workflow can run again.
-          if ! gh release create "$NEXT" --verify-tag --title "$NEXT" --generate-notes; then
+          if ! gh release create "$NEXT" --verify-tag --title "$NEXT" "${notes[@]}"; then
             git push origin ":refs/tags/$NEXT"
             exit 1
           fi
