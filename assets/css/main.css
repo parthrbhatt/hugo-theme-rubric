@@ -111,6 +111,9 @@ button { font: inherit; color: inherit; }
 .foot-meta a { color: var(--g2); }
 .foot-meta .sha, .stats .v { text-transform: none; }
 .foot-links { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; color: var(--g2); }
+/* Links are underlined, so they stand apart from the plain lines; the theme button has its icon. */
+.site-foot a { text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.site-foot a:hover { text-decoration-color: var(--acc); }
 .theme-toggle { padding: 0; border: 0; background: none; color: var(--g2); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
 /* A circle, half filled; it turns over (half a spin) when the theme changes. */
 .theme-toggle .dot { flex: none; width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%; border: 1px solid currentColor; background: linear-gradient(90deg, transparent 50%, currentColor 50%); transition: transform .6s cubic-bezier(.3, .7, .2, 1); }
