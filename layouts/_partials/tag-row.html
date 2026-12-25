@@ -1,12 +1,13 @@
 {{- /* One entry on a tag page. Posts and projects carry their mark; books a spine swatch. */ -}}
 {{- $role := partialCached "role.html" . .Section -}}
+{{- $url := .RelPermalink }}{{ if eq $role "books" }}{{ $url = partial "book-url.html" . }}{{ end -}}
 <article class="row tr">
-<a class="tr-icon" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">
+<a class="tr-icon" href="{{ $url }}" tabindex="-1" aria-hidden="true">
 {{- if eq $role "books" }}<i class="tr-spine" style="--bg: {{ partial "book-color.html" . }}"></i>
 {{- else }}{{ partial "mark-slot.html" (dict "page" . "size" 44) }}{{ end -}}
 </a>
 <div>
-<h3 class="t"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+<h3 class="t"><a href="{{ $url }}">{{ .Title }}</a></h3>
 {{- if eq $role "books" }}
 <p class="d">{{ with .Params.author }}{{ . }} · {{ end }}{{ if eq .Params.status "reading" }}{{ T "readingNowLower" }}{{ else }}{{ if .Date.IsZero }}{{ T "finishedNoDateLower" }}{{ else }}{{ T "finishedLower" (time.Format (T "monthFormat") .Date) }}{{ end }}{{ end }}</p>
 {{- else }}{{ with .Description }}<p class="d">{{ . }}</p>{{ end }}{{ end }}

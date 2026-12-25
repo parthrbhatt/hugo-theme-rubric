@@ -1,0 +1,2 @@
+{{- /* A book's anchor on the books page, from its address: /books/contact/ → book-contact. */ -}}
+{{- return (printf "book-%s" (path.BaseName .RelPermalink)) -}}

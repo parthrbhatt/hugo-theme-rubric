@@ -218,7 +218,7 @@ document.querySelectorAll(".shelf").forEach(function (s) {
         total++;
         var m = r.meta || {};
         var sub = m.kind === "posts" || m.kind === "pages" || !m.sub ? r.excerpt : esc(m.sub);
-        html += '<a class="s-opt" id="s-o' + n + '" role="option" href="' + esc(r.url) + '"><span class="s-ic">' + icon(r) + '</span><span class="s-tx"><span class="s-t">' + hl(m.title || r.url, q) + '</span><span class="s-d">' + (sub || "") + "</span></span></a>";
+        html += '<a class="s-opt" id="s-o' + n + '" role="option" href="' + esc(m.go ? new URL(m.go, root).href : r.url) + '"><span class="s-ic">' + icon(r) + '</span><span class="s-tx"><span class="s-t">' + hl(m.title || r.url, q) + '</span><span class="s-d">' + (sub || "") + "</span></span></a>";
         opts.push(null); n++;
       });
     });
@@ -280,7 +280,12 @@ document.querySelectorAll(".shelf").forEach(function (s) {
   function close() { if (dlg.open) dlg.close(); }
   document.querySelectorAll("[data-search]").forEach(function (b) { b.addEventListener("click", open); });
   dlg.querySelector("[data-search-close]").addEventListener("click", close);
-  dlg.addEventListener("click", function (e) { if (e.target === dlg) close(); });
+  dlg.addEventListener("click", function (e) {
+    if (e.target === dlg) close();
+    // A result further down this same page: get out of its way.
+    var a = e.target.closest("a.s-opt");
+    if (a && a.hash && a.pathname === location.pathname) close();
+  });
   input.addEventListener("input", run);
   input.addEventListener("keydown", function (e) {
     var n = list.querySelectorAll(".s-opt").length;

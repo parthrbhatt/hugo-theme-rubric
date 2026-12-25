@@ -1,0 +1,4 @@
+{{- /* Where links to a book go: its own page if it has notes, else its place on the books page. */ -}}
+{{- $url := .RelPermalink }}
+{{- if not (strings.TrimSpace .Plain) }}{{ $url = printf "%s#%s" .CurrentSection.RelPermalink (partial "book-id.html" .) }}{{ end }}
+{{- return $url -}}
