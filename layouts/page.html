@@ -40,7 +40,7 @@
 {{ partial "sidenotes.html" .Content }}
 {{- if and $dated (.GetTerms "tags") }}
 <footer class="filed">
-<span class="mono" data-pagefind-ignore>{{ T "filedUnder" }}</span>{{ partial "tags.html" . }}
+{{ partial "tags.html" . }}
 </footer>
 {{- end }}
 </div>

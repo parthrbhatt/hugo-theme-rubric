@@ -40,7 +40,6 @@ allBooks = "All books →"
 # Posts, projects and books
 contents = "Contents"
 contentsOpen = "Contents ▾"
-filedUnder = "Filed under"
 morePosts = "More posts"
 previous = "← Previous"
 next = "Next →"
