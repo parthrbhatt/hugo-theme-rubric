@@ -272,8 +272,7 @@ button { font: inherit; color: inherit; }
 }
 
 /* End of post */
-.filed { display: flex; gap: 8px 16px; align-items: baseline; flex-wrap: wrap; margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--ink); }
-.filed .mono { color: var(--g2); }
+.filed { margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--ink); }
 .filed .chips { margin: 0; }
 .pn { margin-top: clamp(64px, 9vw, 112px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
 .pn a { display: flex; gap: 24px; align-items: center; padding: 32px 32px 32px 0; }
