@@ -2,35 +2,27 @@
 {{- $roles := partialCached "roles.html" "" }}
 {{- $posts := (where site.RegularPages "Section" $roles.posts).ByDate.Reverse }}
 {{- $books := where site.RegularPages "Section" $roles.books }}
-{{- with index $posts 0 }}
-<section class="hero g12">
-<div class="hero-main">
-<p class="mono kicker">{{ partial "mark-slot.html" (dict "page" . "size" 44 "class" "show-s") }}<span>{{ time.Format (T "dateFormat") .Date }} · {{ T "minRead" .ReadingTime }}</span></p>
-<h1 class="hero-t"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h1>
+{{- $n := 5 }}
+{{- with $posts }}
+<h1 class="vh">{{ site.Title }}</h1>
+<section class="latest">
+{{- range first $n . }}
+<article class="row lp">
+<a class="hide-s" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "mark-slot.html" (dict "page" . "size" 72) }}</a>
+<div>
+<p class="mono kicker">{{ time.Format (T "dateFormat") .Date }} · {{ T "minRead" .ReadingTime }}</p>
+<h2 class="t"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
 {{ with .Description }}<p class="dek">{{ . }}</p>{{ end }}
-{{ partial "tags.html" . }}
-<a class="mono ln more" href="{{ .RelPermalink }}">{{ T "more" }}</a>
 </div>
-<a class="hero-mark hide-s" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "mark-slot.html" (dict "page" . "size" 200 "fluid" true) }}</a>
+{{ partial "tags.html" (dict "page" . "limit" 4) }}
+</article>
+{{- end }}
+{{- if gt (len .) $n }}{{ with partial "role-section.html" "posts" }}
+<a class="mono ln" href="{{ .RelPermalink }}">{{ T "allPosts" }}</a>
+{{- end }}{{ end }}
 </section>
 {{- else }}
 <section class="hero"><h1 class="hero-t">{{ site.Title }}</h1><p class="dek">{{ site.Params.description }}</p></section>
-{{- end }}
-
-{{- $rest := after 1 $posts | first 10 }}
-{{- with $rest }}
-<section class="block">
-<div class="block-head"><h2 class="mono">{{ T "index" }}</h2>{{ with partial "role-section.html" "posts" }}<a class="mono ln" href="{{ .RelPermalink }}">{{ T "allPosts" }}</a>{{ end }}</div>
-<div class="idx idx-h mono hide-s" aria-hidden="true"><span></span><span>{{ T "colTitle" }}</span><span>{{ T "colTags" }}</span><span class="r">{{ T "colDate" }}</span></div>
-{{- range . }}
-<a class="row idx" href="{{ .RelPermalink }}">
-{{ partial "mark-slot.html" (dict "page" . "size" 48) }}
-<span class="t">{{ .Title }}</span>
-<span class="hide-s">{{ partial "tag-names.html" (dict "page" . "limit" 3) }}</span>
-<span class="mono meta r">{{ time.Format (T "monthFormat") .Date }}</span>
-</a>
-{{- end }}
-</section>
 {{- end }}
 
 {{- with $books }}
