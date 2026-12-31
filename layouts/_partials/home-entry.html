@@ -1,0 +1,26 @@
+{{- /* One entry on the home page: (dict "page" . "label" true "opening" true). label: say what kind of page it is.
+       opening: also show how it starts, unless it's so short that this would give most of it away. */ -}}
+{{- $label := .label }}{{ $open := .opening }}
+{{- with .page }}
+{{- $role := partialCached "role.html" . .Section }}
+{{- $opening := slice }}
+{{- if and $open (gt .WordCount 150) }}{{ range findRE `(?s)<p>.*?</p>` .Content 2 }}{{ $opening = $opening | append (replaceRE `(?s)<sup.*?</sup>` "" . | plainify | safeHTML) }}{{ end }}{{ end }}
+<article class="row lp{{ if $opening }} lp-open{{ end }}">
+<a class="hide-s" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">
+{{- if eq $role "books" }}<i class="lp-book" style="--bg: {{ partial "book-color.html" . }}"></i>
+{{- else }}{{ partial "mark-slot.html" (dict "page" . "size" 72) }}{{ end -}}
+</a>
+<div>
+<p class="mono kicker">{{ if $label }}<b>{{ T (index (dict "posts" "post" "projects" "project" "books" "bookReview") $role) }}</b> · {{ end }}{{ time.Format (T "dateFormat") (partial "feed-date.html" .) }}{{ if ne $role "projects" }} · {{ T "minRead" .ReadingTime }}{{ end }}</p>
+<h2 class="t"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+{{- if eq $role "books" }}{{ with .Params.author }}
+<p class="lp-by">{{ T "byAuthor" . }}</p>{{ end }}{{ end }}
+{{ with .Description }}<p class="dek">{{ . }}</p>{{ end }}
+{{- with $opening }}
+<div class="opening">{{ range . }}<p>{{ . }}</p>{{ end }}</div>
+<a class="mono ln" href="{{ $.page.RelPermalink }}">{{ T "keepReading" }}<span class="vh">: {{ $.page.Title }}</span></a>
+{{- end }}
+</div>
+{{ partial "tags.html" (dict "page" . "limit" 4) }}
+</article>
+{{- end }}

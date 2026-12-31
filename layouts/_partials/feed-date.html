@@ -1,0 +1,4 @@
+{{- /* When a page joined the home page list: a book's `review_date`, else the page's own date. (A page.) */ -}}
+{{- $d := .Date }}
+{{- if eq (partialCached "role.html" . .Section) "books" }}{{ $d = time.AsTime (.Params.review_date | default "0001-01-01") }}{{ end }}
+{{- return $d -}}

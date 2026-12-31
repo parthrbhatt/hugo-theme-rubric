@@ -1,0 +1,12 @@
+{{- /* The pages in the home page list when params.homeFeed is on, newest first: posts and projects
+       with a date, and books with notes and a `review_date`. Call with partialCached. */ -}}
+{{- $roles := partialCached "roles.html" "" }}
+{{- $zero := time.AsTime "0001-01-02" }}
+{{- $rows := slice }}
+{{- range where site.RegularPages "Section" "in" (slice $roles.posts $roles.projects $roles.books) }}
+{{- $d := partial "feed-date.html" . }}
+{{- if and ($d.After $zero) (not (partial "book-stub.html" .)) }}{{ $rows = $rows | append (dict "page" . "date" $d) }}{{ end }}
+{{- end }}
+{{- $pages := slice }}
+{{- range sort $rows "date" "desc" }}{{ $pages = $pages | append .page }}{{ end }}
+{{- return $pages -}}
