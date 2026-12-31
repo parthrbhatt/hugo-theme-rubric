@@ -184,9 +184,9 @@ button { font: inherit; color: inherit; }
 .prose > .fig { max-width: none; }
 .prose p { margin: 0 0 1.25em; }
 .prose a { text-decoration: underline; text-decoration-color: var(--acc); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.prose h2 { counter-increment: sec; margin: 2.6em 0 .7em; font: 400 40px/1.1 var(--disp); letter-spacing: -0.01em; color: var(--ink); scroll-margin-top: 24px; }
+.prose h2 { counter-increment: sec; margin: 1em 0 .5em; font: 400 40px/1.1 var(--disp); letter-spacing: -0.01em; color: var(--ink); scroll-margin-top: 24px; }
 .prose h2::before { content: "§" counter(sec); display: block; margin-bottom: 10px; font: 400 12px var(--mono); letter-spacing: .06em; color: var(--acct); }
-.prose h3 { margin: 2em 0 .5em; font: 400 28px/1.15 var(--disp); color: var(--ink); }
+.prose h3 { margin: 1em 0 .5em; font: 400 28px/1.15 var(--disp); color: var(--ink); }
 .prose > :first-child { margin-top: 0; }
 .prose ul, .prose ol { padding-left: 1.2em; margin: 0 0 1.25em; }
 .prose li { margin: .35em 0; }
