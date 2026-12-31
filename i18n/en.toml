@@ -30,6 +30,12 @@ pause = "Pause"
 # Home page
 allPosts = "All posts →"
 keepReading = "Keep reading →"
+post = "Post"
+project = "Project"
+bookReview = "Book review"
+older = "Older →"
+newer = "← Newer"
+pageNumber = "Page {{ . }}"
 onTheShelf = "On the shelf"
 allBooks = "All books →"
 

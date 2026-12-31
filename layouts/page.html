@@ -14,6 +14,8 @@
 {{- end }}
 <h1 class="display" data-pagefind-ignore>{{ .Title }}</h1>
 {{- $by := "" }}{{ with .Params.author }}{{ $by = T "byAuthor" . }}{{ end }}
+{{- if eq $role "books" }}{{ with $by }}
+<p class="dek">{{ . }}</p>{{ end }}{{ $by = "" }}{{ end }}
 {{ with .Description | default $by }}<p class="dek">{{ . }}</p>{{ end }}
 <div data-pagefind-ignore>{{ partial "tags.html" . }}</div>
 </div>

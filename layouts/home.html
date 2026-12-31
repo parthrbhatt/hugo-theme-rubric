@@ -3,37 +3,33 @@
 {{- $posts := (where site.RegularPages "Section" $roles.posts).ByDate.Reverse }}
 {{- $books := where site.RegularPages "Section" $roles.books }}
 {{- $n := 5 }}
-{{- /* With only one or two posts, the newest also shows its opening. */}}
-{{- $open := lt (len $posts) 3 }}
-{{- with $posts }}
+{{- /* The list: posts, or with params.homeFeed posts, projects and book reviews together, over as many pages as it takes. */}}
+{{- $pager := partial "feed-pager.html" . }}
+{{- $list := first $n $posts }}{{ $total := len $posts }}
+{{- if site.Params.homeFeed }}{{ $list = slice }}{{ $total = 0 }}{{ end }}
+{{- with $pager }}{{ $list = .Pages }}{{ $total = .TotalNumberOfElements }}{{ end }}
+{{- with $list }}
 <h1 class="vh">{{ site.Title }}</h1>
 <section class="latest">
-{{- range $i, $p := first $n . }}
-{{- $opening := slice }}
-{{- if and $open (eq $i 0) (gt .WordCount 150) }}{{ range findRE `(?s)<p>.*?</p>` .Content 2 }}{{ $opening = $opening | append (replaceRE `(?s)<sup.*?</sup>` "" . | plainify | safeHTML) }}{{ end }}{{ end }}
-<article class="row lp{{ if $opening }} lp-open{{ end }}">
-<a class="hide-s" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "mark-slot.html" (dict "page" . "size" 72) }}</a>
-<div>
-<p class="mono kicker">{{ time.Format (T "dateFormat") .Date }} · {{ T "minRead" .ReadingTime }}</p>
-<h2 class="t"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-{{ with .Description }}<p class="dek">{{ . }}</p>{{ end }}
-{{- with $opening }}
-<div class="opening">{{ range . }}<p>{{ . }}</p>{{ end }}</div>
-<a class="mono ln" href="{{ $p.RelPermalink }}">{{ T "keepReading" }}<span class="vh">: {{ $p.Title }}</span></a>
+{{- /* With only one or two entries, the newest also shows its opening. */}}
+{{- range $i, $p := . }}
+{{ partial "home-entry.html" (dict "page" $p "label" site.Params.homeFeed "opening" (and (lt $total 3) (eq $i 0))) }}
 {{- end }}
-</div>
-{{ partial "tags.html" (dict "page" . "limit" 4) }}
-</article>
-{{- end }}
-{{- if gt (len .) $n }}{{ with partial "role-section.html" "posts" }}
+{{- with $pager }}{{ if gt .TotalPages 1 }}
+<nav class="mono pages" aria-label="{{ T "pageNumber" .PageNumber }}">
+{{- if .HasPrev }}<a class="ln" href="{{ .Prev.URL }}" rel="prev">{{ T "newer" }}</a>{{ end }}
+{{- if .HasNext }}<a class="ln" href="{{ .Next.URL }}" rel="next">{{ T "older" }}</a>{{ end -}}
+</nav>
+{{- end }}{{ else }}{{ if gt $total $n }}{{ with partial "role-section.html" "posts" }}
 <a class="mono ln" href="{{ .RelPermalink }}">{{ T "allPosts" }}</a>
-{{- end }}{{ end }}
+{{- end }}{{ end }}{{ end }}
 </section>
 {{- else }}
 <section class="hero"><h1 class="hero-t">{{ site.Title }}</h1><p class="dek">{{ site.Params.description }}</p></section>
 {{- end }}
 
-{{- with $books }}
+{{- $first := true }}{{ with $pager }}{{ $first = eq .PageNumber 1 }}{{ end }}
+{{- with and $first $books }}
 <section class="block">
 <div class="block-head"><h2 class="mono">{{ T "onTheShelf" }}</h2>{{ with partial "role-section.html" "books" }}<a class="mono ln" href="{{ .RelPermalink }}">{{ T "allBooks" }}</a>{{ end }}</div>
 {{- /* Books marked featured = true, in a new order on each visit; if there are none, the newest, oldest on the left.

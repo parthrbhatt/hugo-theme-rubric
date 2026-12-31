@@ -1,6 +1,8 @@
 {{- /* Hugo's own feed, minus pages with no date (such as books you can't date), which would show as year 1. */ -}}
 {{- $pages := cond .IsHome site.RegularPages .Pages }}
 {{- $pages = (where $pages "Date" "gt" (time.AsTime "0001-01-02")).ByDate.Reverse }}
+{{- $feed := and .IsHome site.Params.homeFeed }}
+{{- if $feed }}{{ $pages = partialCached "feed-pages.html" "" }}{{ end }}
 {{- $limit := site.Config.Services.RSS.Limit }}
 {{- if ge $limit 1 }}{{ $pages = $pages | first $limit }}{{ end }}
 {{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
@@ -15,16 +17,16 @@
     <copyright>{{ . }}</copyright>
     {{- end }}
     {{- with $pages }}
-    <lastBuildDate>{{ (index .ByLastmod.Reverse 0).Lastmod.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>
+    <lastBuildDate>{{ (cond $feed (partial "feed-date.html" (index . 0)) (index (sort . "Lastmod" "desc") 0).Lastmod).Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>
     {{- end }}
     {{- with .OutputFormats.Get "RSS" }}
     {{ printf "<atom:link href=%q rel=\"self\" type=%q />" .Permalink .MediaType | safeHTML }}
     {{- end }}
     {{- range $pages }}
     <item>
-      <title>{{ .Title }}</title>
+      <title>{{ if and $feed (eq (partialCached "role.html" . .Section) "books") }}{{ T "bookReview" }}: {{ end }}{{ .Title }}</title>
       <link>{{ .Permalink }}</link>
-      <pubDate>{{ .PublishDate.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
+      <pubDate>{{ (cond $feed (partial "feed-date.html" .) .PublishDate).Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
       <guid>{{ .Permalink }}</guid>
       <description>{{ .Summary | transform.XMLEscape | safeHTML }}</description>
     </item>

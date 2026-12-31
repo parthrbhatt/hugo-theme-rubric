@@ -71,7 +71,7 @@ The theme knows three kinds of section. Any of them can be left out.
 |---|---|
 | `content/posts/` | `title`, `date`, `description`, `tags`; `toc = false` hides the contents list; `mark = "/posts/old-address/"` keeps a mark after a move |
 | `content/projects/` | as posts, plus `status` (`active`, `paused`, `done`), `stack = ["Go"]`, `since = "2025"`, `source` (URL), `writeup` (URL) |
-| `content/books/` | `title`, `date` (finished), `author`, `status` (`read`, or `reading` for the current book), `rating` (1–5), `pages`, `color` (spine colour), `year` (when it came out; orders books with no date), `featured = true` (home page shelf). `date` is optional |
+| `content/books/` | `title`, `date` (finished), `author`, `status` (`read`, or `reading` for the current book), `rating` (1–5), `pages`, `color` (spine colour), `year` (when it came out; orders books with no date), `featured = true` (home page shelf), `description` (a line about your notes), `review_date` (when you published your notes; see below). `date` is optional |
 
 Any page: `search = false` keeps it out of search. Other sections get a plain
 list, newest first.
@@ -92,6 +92,20 @@ Tags must use the `tags` taxonomy (Hugo's default).
 Each part's list page is drawn by `layouts/_partials/sections/<part>.html`;
 copy one into your site's `layouts/` to change it.
 
+### Home page
+
+The home page lists your five newest posts. To list posts, projects and book
+reviews together, newest first:
+
+```toml
+[params]
+  homeFeed = true
+```
+
+A book joins the list when it has notes and a `review_date`, and a project when it
+has a `date`. Older entries continue on `/page/2/` and so on, and the site's main RSS
+feed carries the same entries.
+
 ### About and Colophon
 
 Two optional pages have their own layouts:
@@ -110,7 +124,7 @@ Every label the theme shows is in `i18n/en.toml`. To change one, put the same
 key in your site's `i18n/en.toml`:
 
 ```toml
-more = "Read it →"
+keepReading = "Read on →"
 ```
 
 For another language, copy the whole file to `i18n/<code>.toml` (for example

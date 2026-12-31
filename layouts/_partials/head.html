@@ -1,6 +1,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {{- $title := cond .IsHome site.Title (printf "%s · %s" .Title site.Title) }}
+{{- $canonical := .Permalink }}
+{{- with partial "feed-pager.html" . }}{{ if gt .PageNumber 1 }}{{ $title = printf "%s · %s" (T "pageNumber" .PageNumber) site.Title }}{{ $canonical = absURL .URL }}{{ end }}{{ end }}
 <title>{{ $title }}</title>
 <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
 {{- if partial "book-stub.html" . }}
@@ -8,7 +10,7 @@
 <meta name="robots" content="noindex">
 <meta http-equiv="refresh" content="0; url={{ partial "book-url.html" . }}">
 {{- else }}
-<link rel="canonical" href="{{ .Permalink }}">
+<link rel="canonical" href="{{ $canonical }}">
 {{- end }}
 {{ partial "og.html" . }}
 {{- /* The theme and its version. "content" comes first because Hugo leaves out its own generator

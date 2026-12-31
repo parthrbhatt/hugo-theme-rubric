@@ -1,0 +1,5 @@
+{{- /* The home page list, five to a page; nothing when params.homeFeed is off or the list is empty. Hugo keeps
+       the first pager a page asks for, so always get it from here. (The home page.) */ -}}
+{{- $pager := false }}
+{{- if and .IsHome site.Params.homeFeed }}{{ with partialCached "feed-pages.html" "" }}{{ $pager = $.Paginate . 5 }}{{ end }}{{ end }}
+{{- return $pager -}}
