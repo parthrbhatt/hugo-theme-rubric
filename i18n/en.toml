@@ -28,12 +28,7 @@ play = "Play"
 pause = "Pause"
 
 # Home page
-more = "More →"
-index = "Index"
 allPosts = "All posts →"
-colTitle = "Title"
-colTags = "Tags"
-colDate = "Date"
 onTheShelf = "On the shelf"
 allBooks = "All books →"
 
