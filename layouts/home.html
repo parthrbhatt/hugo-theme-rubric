@@ -3,16 +3,24 @@
 {{- $posts := (where site.RegularPages "Section" $roles.posts).ByDate.Reverse }}
 {{- $books := where site.RegularPages "Section" $roles.books }}
 {{- $n := 5 }}
+{{- /* With only one or two posts, the newest also shows its opening. */}}
+{{- $open := lt (len $posts) 3 }}
 {{- with $posts }}
 <h1 class="vh">{{ site.Title }}</h1>
 <section class="latest">
-{{- range first $n . }}
-<article class="row lp">
+{{- range $i, $p := first $n . }}
+{{- $opening := slice }}
+{{- if and $open (eq $i 0) (gt .WordCount 150) }}{{ range findRE `(?s)<p>.*?</p>` .Content 2 }}{{ $opening = $opening | append (replaceRE `(?s)<sup.*?</sup>` "" . | plainify | safeHTML) }}{{ end }}{{ end }}
+<article class="row lp{{ if $opening }} lp-open{{ end }}">
 <a class="hide-s" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "mark-slot.html" (dict "page" . "size" 72) }}</a>
 <div>
 <p class="mono kicker">{{ time.Format (T "dateFormat") .Date }} · {{ T "minRead" .ReadingTime }}</p>
 <h2 class="t"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
 {{ with .Description }}<p class="dek">{{ . }}</p>{{ end }}
+{{- with $opening }}
+<div class="opening">{{ range . }}<p>{{ . }}</p>{{ end }}</div>
+<a class="mono ln" href="{{ $p.RelPermalink }}">{{ T "keepReading" }}<span class="vh">: {{ $p.Title }}</span></a>
+{{- end }}
 </div>
 {{ partial "tags.html" (dict "page" . "limit" 4) }}
 </article>
