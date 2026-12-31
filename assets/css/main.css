@@ -321,6 +321,11 @@ button { font: inherit; color: inherit; }
 .lp .t { margin: 0; font: 400 clamp(28px, 3vw, 34px)/1.1 var(--disp); letter-spacing: -0.01em; }
 .lp .dek { margin-top: 8px; font-size: 18px; max-width: 760px; }
 .lp .chips { margin: 0; justify-content: flex-end; }
+.lp-open { align-items: start; }
+.opening { max-width: 680px; margin-top: 18px; color: var(--text); }
+.opening p { margin: 0 0 1em; line-height: 1.7; }
+.opening p:last-child { margin: 0; max-height: 5.1em; overflow: hidden; -webkit-mask-image: linear-gradient(#000 35%, transparent); mask-image: linear-gradient(#000 35%, transparent); }
+.opening + .ln { display: inline-block; margin-top: 14px; color: var(--ink); }
 .latest > .ln { display: inline-block; margin-top: 28px; color: var(--ink); }
 
 /* Posts */
